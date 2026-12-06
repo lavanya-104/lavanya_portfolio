@@ -1,16 +1,69 @@
-# React + Vite
+# Hey, I'm Lavanya Jain! 👋
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Exploring the intersection of AI, Data Science & Technology.
 
-Currently, two official plugins are available:
+I'm a final-year B.Tech. Computer Science and Engineering student specializing in Artificial Intelligence, Machine Learning, and Data Science.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+I enjoy learning by building, experimenting with ideas, and exploring how technology can solve real-world problems.
 
-## React Compiler
+🌐 **Explore my portfolio:** [lavanya-portfolio-beta.vercel.app](https://lavanya-portfolio-beta.vercel.app)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## A little about me
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 🎓 B.Tech. Computer Science and Engineering — GSFC University
+- 🤖 Interested in AI, Machine Learning, Generative AI and Data Science
+- 📊 Exploring data analytics, NLP and intelligent applications
+- 💻 Building projects across software, AI and IoT
+- 🎨 Beyond technology: Bharatanatyam, art and creative exploration
+
+## Tech Stack
+
+**Languages**
+
+Python · C · C++ · Java · JavaScript · SQL · R
+
+**AI & Data Science**
+
+Machine Learning · Deep Learning · NLP · Generative AI · Data Analysis · Computer Vision
+
+**Web Development**
+
+React.js · Node.js · PHP · HTML · CSS · Tailwind CSS
+
+**Databases**
+
+PostgreSQL · MySQL · MongoDB · SQLite
+
+**Tools & Platforms**
+
+Git · GitHub · VS Code · Google Colab · Kaggle · Arduino IDE · Vercel
+
+## Featured Projects
+
+| Project | Description |
+|---|---|
+| VividYou | Hardware-based skin colour analysis and personalized beauty recommendations |
+| HazardEye | Offline-first industrial safety monitoring and incident reporting |
+| UrbanCool AI | Geospatial analysis for urban heat mitigation |
+| UGV | Unmanned Ground Vehicle for remote surveillance |
+| Smart Pill Box | IoT-based medication reminder and monitoring system |
+| CalorieCraft | Healthy meal planning application |
+
+## Experience
+
+- **GUIITAR Council** — Technical Associate (Ad-hoc)
+- **Redspark Technologies LLP** — AI Intern
+- **Indian Oil Corporation Limited** — Intern
+
+## Let's Connect
+
+- 💼 LinkedIn: [Lavanya Jain](https://www.linkedin.com/in/lavanya-jain-160b53293)
+- 🐙 GitHub: [lavanya-104](https://github.com/lavanya-104)
+- 📧 Email: [lavanyajain.work@gmail.com](mailto:lavanyajain.work@gmail.com)
+- 🌐 Portfolio: [Visit Website](https://lavanya-portfolio-beta.vercel.app)
+
+---
+
+*Always curious. Always exploring. Always building.* ✨

@@ -1,0 +1,240 @@
+.about-journey-section {
+    padding: 120px 60px;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.about-journey-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 100px;
+    align-items: center;
+}
+
+/* Left Side: Personal Content */
+.section-subtitle {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 60px;
+    background: linear-gradient(135deg, var(--text-primary) 0%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+}
+
+.content-blocks {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+.content-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.block-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.block-icon {
+    color: #008cff;
+    opacity: 0.8;
+}
+
+.content-block h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.9;
+}
+
+.content-block p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    opacity: 0.6;
+    font-weight: 300;
+}
+
+/* Right Side: Academic Snapshot */
+.academic-snapshot {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.snapshot-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0px;
+}
+
+.academic-details {
+    padding-left: 36px; /* Align with the text after the icon (24px icon + 12px gap) */
+    margin-top: -12px;
+    margin-bottom: 5px;
+}
+
+.course-name {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    opacity: 0.95;
+    margin-bottom: 2px;
+}
+
+.university-name {
+    font-size: 1rem;
+    color: var(--text-primary);
+    opacity: 0.7;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.course-meta {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+.snapshot-icon {
+    color: #008cff;
+}
+
+.snapshot-header h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.academic-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.academic-card {
+    position: relative;
+    padding: 40px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.academic-card:hover {
+    border-color: rgba(0, 140, 255, 0.2);
+}
+
+.card-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+    margin-bottom: 15px;
+}
+
+.card-value {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+}
+
+.main-card .card-value {
+    background: linear-gradient(135deg, var(--text-primary) 0%, #008cff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.secondary-card {
+    padding: 30px;
+}
+
+.secondary-card .card-value {
+    font-size: 3.5rem;
+    opacity: 0.9;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 15px;
+    color: #008cff;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.improvement-note {
+    background: rgba(0, 140, 255, 0.1);
+    padding: 15px 25px;
+    border-radius: 50px;
+    width: fit-content;
+    border: 1px solid rgba(0, 140, 255, 0.2);
+    align-self: flex-start;
+}
+
+.improvement-note p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #008cff;
+}
+
+.card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(0, 140, 255, 0.07), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .about-journey-container {
+        grid-template-columns: 1fr;
+        gap: 80px;
+    }
+
+    .section-subtitle {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-journey-section {
+        padding: 80px 30px;
+    }
+
+    .card-value {
+        font-size: 4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-value {
+        font-size: 3.5rem;
+    }
+}

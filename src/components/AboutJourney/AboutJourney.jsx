@@ -1,135 +1,122 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { GraduationCap, Rocket, Target, Zap, TrendingUp } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { GraduationCap, Compass, Layers, Cpu, Bookmark, TrendingUp } from 'lucide-react';
+import { portfolioData } from '../../data/portfolioData';
 import './AboutJourney.css';
 
+const blockIcons = [Compass, Layers, Cpu, Bookmark];
+
 const AboutJourney = () => {
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.15,
-                duration: 0.8,
-                ease: [0.16, 1, 0.3, 1]
-            }
-        }
-    };
+  const { about } = portfolioData;
+  const shouldReduceMotion = useReducedMotion();
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
-        }
-    };
+  return (
+    <section id="about" className="story-section">
+      <div className="story-inner">
+        {/* Section Header */}
+        <motion.div
+          className="story-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span className="ed-eyebrow story-eyebrow">02 // BACKGROUND &amp; APPROACH</span>
+          <h2 className="story-heading">
+            More than just <span className="ed-serif-italic story-heading-accent">code</span>
+          </h2>
+        </motion.div>
 
-    const cardVariants = {
-        hidden: { opacity: 0, x: 40 },
-        visible: {
-            opacity: 1,
-            x: 0,
-            transition: { duration: 1, ease: [0.16, 1, 0.3, 1] }
-        }
-    };
+        {/* Asymmetric Editorial Spread: Hairline Essays + Charcoal Dossier */}
+        <div className="story-spread">
+          {/* Left: Numbered Editorial Notes separated by subtle horizontal rules */}
+          <div className="story-notes-list">
+            {about.blocks.map((block, index) => {
+              const Icon = blockIcons[index % blockIcons.length];
+              return (
+                <motion.article
+                  key={block.title}
+                  className="story-essay-row"
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ delay: index * 0.07, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <div className="story-row-meta">
+                    <span className="story-note-index">0{index + 1}</span>
+                    <span className="story-row-icon" aria-hidden="true">
+                      <Icon size={15} />
+                    </span>
+                  </div>
+                  <div className="story-row-content">
+                    <h3 className="story-note-title">{block.title}</h3>
+                    <p className="story-note-text">{block.text}</p>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
 
-    return (
-        <section id="about" className="about-journey-section">
-            <motion.div 
-                className="about-journey-container"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
-                variants={containerVariants}
-            >
-                {/* Left Side: Personal Content */}
-                <div className="personal-content">
-                    <motion.h2 className="section-subtitle" variants={itemVariants}>
-                        More than just code
-                    </motion.h2>
-                    
-                    <div className="content-blocks">
-                        <motion.div className="content-block" variants={itemVariants}>
-                            <div className="block-header">
-                                <Zap size={20} className="block-icon" />
-                                <h3>About Me</h3>
-                            </div>
-                            <p>Curious CSE student who prefers building over just learning. Focused on real-world solutions and hands-on projects.</p>
-                        </motion.div>
+          {/* Right: Deep Charcoal Academic Dossier */}
+          <motion.aside
+            className="academic-ledger"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            aria-label="Academic snapshot"
+          >
+            <div className="ledger-head">
+              <div className="ledger-badge">
+                <GraduationCap size={17} aria-hidden="true" />
+                <span>Academic Record</span>
+              </div>
+              <span className="ed-mono-meta">{about.academics.timeline}</span>
+            </div>
 
-                        <motion.div className="content-block" variants={itemVariants}>
-                            <div className="block-header">
-                                <Target size={20} className="block-icon" />
-                                <h3>Vision</h3>
-                            </div>
-                            <p>I aim to create technology that is practical, meaningful, and improves everyday experiences.</p>
-                        </motion.div>
+            <div className="ledger-degree-block">
+              <h3 className="ledger-degree">{about.academics.degree}</h3>
+              <p className="ledger-university">{about.academics.university}</p>
+            </div>
 
-                        <motion.div className="content-block" variants={itemVariants}>
-                            <div className="block-header">
-                                <Rocket size={20} className="block-icon" />
-                                <h3>What I’m exploring</h3>
-                            </div>
-                            <p>Web development, data-driven systems, and interactive user experiences.</p>
-                        </motion.div>
+            <div className="ledger-metrics">
+              <div className="ledger-metric-card is-cgpa">
+                <span className="metric-label">Overall CGPA</span>
+                <span className="metric-number">{about.academics.overallCgpa}</span>
+              </div>
 
-                        <motion.div className="content-block" variants={itemVariants}>
-                            <div className="block-header">
-                                <TrendingUp size={20} className="block-icon" />
-                                <h3>My mindset</h3>
-                            </div>
-                            <p>Consistency {'>'} perfection. I believe in learning by doing and improving through iteration.</p>
-                        </motion.div>
-                    </div>
-                </div>
+              <div className="ledger-metric-card is-sgpa">
+                <span className="metric-label">Semester 5 SGPA</span>
+                <span className="metric-number">{about.academics.sem5Sgpa}</span>
+              </div>
+            </div>
 
-                {/* Right Side: Academic Snapshot */}
-                <div className="academic-snapshot">
-                    <motion.div className="snapshot-header" variants={cardVariants}>
-                        <GraduationCap size={24} className="snapshot-icon" />
-                        <h3>Academic Snapshot</h3>
-                    </motion.div>
-
-                    <motion.div className="academic-details" variants={cardVariants}>
-                        <div className="course-name">B.Tech Computer Science & Engineering</div>
-                        <div className="university-name">GSFC University, Vadodara, Gujarat</div>
-                        <div className="course-meta">2023 – 2027 • Semester 6</div>
-                    </motion.div>
-
-                    <div className="academic-cards">
-                        <motion.div 
-                            className="academic-card main-card" 
-                            variants={cardVariants}
-                            whileHover={{ scale: 1.02 }}
-                        >
-                            <span className="card-label">Overall CGPA</span>
-                            <div className="card-value">7.01</div>
-                            <div className="card-glow"></div>
-                        </motion.div>
-
-                        <motion.div 
-                            className="academic-card secondary-card" 
-                            variants={cardVariants}
-                            whileHover={{ scale: 1.02 }}
-                        >
-                            <span className="card-label">Semester 5 SGPA</span>
-                            <div className="card-value">8.0</div>
-                            <div className="card-footer">
-                                <TrendingUp size={14} />
-                                <span>Steady growth</span>
-                            </div>
-                            <div className="card-glow"></div>
-                        </motion.div>
-
-                        <motion.div className="improvement-note" variants={cardVariants}>
-                            <p>Always improving 📈</p>
-                        </motion.div>
-                    </div>
-                </div>
-            </motion.div>
-        </section>
-    );
+            {/* Clean Terracotta Trajectory Line */}
+            <div className="ledger-trajectory">
+              <svg viewBox="0 0 280 56" fill="none" className="trajectory-svg" aria-hidden="true">
+                <line x1="12" y1="44" x2="268" y2="44" stroke="#8993A4" strokeOpacity="0.22" strokeDasharray="4 4" />
+                <motion.path
+                  d="M16 40 C86 38, 134 26, 260 12"
+                  stroke="#A64B3C"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  initial={shouldReduceMotion ? false : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 'some' }}
+                  transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                />
+                <circle cx="16" cy="40" r="4" fill="#111827" stroke="#8993A4" strokeWidth="1.5" />
+                <circle cx="260" cy="12" r="5" fill="#A64B3C" stroke="#EAE4D8" strokeWidth="1.5" />
+              </svg>
+              <div className="ledger-note-pill">
+                <TrendingUp size={14} aria-hidden="true" />
+                <span>{about.academics.note}</span>
+              </div>
+            </div>
+          </motion.aside>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default AboutJourney;

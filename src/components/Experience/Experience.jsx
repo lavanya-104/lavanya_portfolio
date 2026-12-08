@@ -1,85 +1,81 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
+import { portfolioData } from '../../data/portfolioData';
 import './Experience.css';
 
-const experiences = [
-    {
-        year: "May 2025 – Present",
-        title: "Technical Associate",
-        company: "GUIITAR Council, GSFC University, Vadodara",
-        points: [
-            "Managing IIC and SSIP portals with structured updates and reporting",
-            "Preparing and organizing technical documents, reports, and event records",
-            "Maintaining systematic data for student projects and institutional activities",
-            "Supporting coordination and execution of innovation-driven initiatives"
-        ]
-    },
-    {
-        year: "December 2025 (1 Month)",
-        title: "Intern – Indian Oil Corporation Limited (IOCL)",
-        company: "Vadodara, Gujarat",
-        points: [
-            "Gained exposure to real-world industrial systems and workflows",
-            "Worked on problem-solving tasks in a technical/operational environment",
-            "Understood large-scale system operations and enterprise processes",
-            "Collaborated with teams to analyze and support ongoing tasks"
-        ]
-    },
-    {
-        year: "December 2024 (1 Month)",
-        title: "Intern – GUIITAR Council",
-        company: "GSFC University, Vadodara, Gujarat",
-        points: [
-            "Contributed to the development of an Unmanned Ground Vehicle (UGV)",
-            "Focused on automation, obstacle detection, and system integration",
-            "Worked on solutions for surveillance in hazardous environments",
-            "Emphasized safety, efficiency, and practical implementation"
-        ]
-    }
-];
-
 const Experience = () => {
-    return (
-        <section id="experience" className="experience-section">
-            <div className="experience-container">
-                <motion.h2 
-                    className="section-title"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                >
-                    Experience
-                </motion.h2>
+  const pathContainerRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
 
-                <div className="timeline">
-                    {experiences.map((exp, i) => (
-                        <motion.div 
-                            key={i}
-                            className={`timeline-item ${i % 2 === 0 ? 'left' : 'right'}`}
-                            initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                            transition={{ duration: 0.8, delay: i * 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                            <div className="timeline-content">
-                                <span className="exp-year">{exp.year}</span>
-                                <h3 className="exp-title">{exp.title}</h3>
-                                <h4 className="exp-company">{exp.company}</h4>
-                                <ul className="exp-points">
-                                    {exp.points.map((point, j) => (
-                                        <li key={j}>{point}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div className="timeline-dot"></div>
-                        </motion.div>
-                    ))}
-                    <div className="timeline-line"></div>
+  const { scrollYProgress } = useScroll({
+    target: pathContainerRef,
+    offset: ['start 82%', 'end 68%'],
+  });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
+
+  return (
+    <section id="experience" className="chronology-section">
+      <div className="chronology-inner">
+        <motion.div
+          className="chronology-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span className="ed-eyebrow chronology-eyebrow">03 // FIELD CHRONOLOGY</span>
+          <h2 className="chronology-heading">
+            Where ideas met <span className="ed-serif-italic chronology-accent">practice</span>
+          </h2>
+        </motion.div>
+
+        <div className="chronology-axis-wrap" ref={pathContainerRef}>
+          {/* Left Vertical Scroll-Drawn Axis */}
+          <div className="chronology-rail" aria-hidden="true">
+            <span className="rail-track" />
+            <motion.span
+              className="rail-fill"
+              style={shouldReduceMotion ? { scaleY: 1 } : { scaleY }}
+            />
+          </div>
+
+          <div className="chronology-list">
+            {portfolioData.experiences.map((exp, i) => (
+              <motion.article
+                key={`${exp.title}-${exp.year}`}
+                className="chronology-entry"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.58, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <div className="chronology-marker" aria-hidden="true">
+                  <span className="marker-dot" />
                 </div>
-            </div>
-        </section>
-    );
+
+                {/* Left Index Margin: Number, Period, Organization */}
+                <div className="chronology-meta">
+                  <span className="chronology-num">0{i + 1}</span>
+                  <span className="chronology-year">{exp.year}</span>
+                  <h4 className="chronology-company">{exp.company}</h4>
+                </div>
+
+                {/* Right Editorial Detail Panel */}
+                <div className="chronology-card">
+                  <h3 className="chronology-title">{exp.title}</h3>
+                  <ul className="chronology-points">
+                    {exp.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Experience;

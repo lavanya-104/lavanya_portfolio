@@ -1,125 +1,196 @@
-.experience-section {
-    padding: 80px 60px;
-    background: transparent;
-    position: relative;
-    z-index: 2;
+.chronology-section {
+  position: relative;
+  z-index: 2;
+  padding: var(--section-space) var(--page-gutter);
 }
 
-.experience-container {
-    max-width: 1200px;
-    margin: 0 auto;
+.chronology-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
-.experience-section .section-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 40px;
-    text-align: center;
-    background: linear-gradient(135deg, var(--text-primary) 0%, rgba(255, 255, 255, 0.4) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+.chronology-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ed-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.timeline {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+.chronology-eyebrow {
+  color: var(--ed-terracotta-bright);
+  font-weight: 500;
 }
 
-.timeline-line {
-    position: absolute;
-    left: 50%;
-    top: 10px;
-    bottom: 20px;
-    width: 2px;
-    background: linear-gradient(to bottom, transparent, rgba(0, 140, 255, 0.3), transparent);
+.chronology-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ed-ivory);
 }
 
-.timeline-item {
-    width: 44%;
-    position: relative;
-    padding: 25px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    transition: border-color 0.3s ease;
+.chronology-accent {
+  color: var(--ed-terracotta-bright);
+  font-size: 1.14em;
 }
 
-.timeline-item.left { align-self: flex-start; }
-.timeline-item.right { align-self: flex-end; }
-
-.timeline-content { position: relative; z-index: 1; }
-
-.exp-year {
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.85rem;
-    color: #008cff;
-    letter-spacing: 0.1em;
-    margin-bottom: 12px;
-    display: block;
+/* Architectural Vertical Rail Layout */
+.chronology-axis-wrap {
+  position: relative;
+  padding-left: 34px;
 }
 
-.exp-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 4px;
+.chronology-rail {
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  pointer-events: none;
 }
 
-.exp-company {
-    font-size: 0.95rem;
-    font-weight: 500;
-    opacity: 0.5;
-    margin-bottom: 12px;
+.rail-track {
+  position: absolute;
+  inset: 0;
+  background: var(--ed-border);
 }
 
-.exp-points {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ed-terracotta);
+  transform-origin: top center;
 }
 
-.exp-points li {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    opacity: 0.7;
-    font-weight: 300;
-    position: relative;
-    padding-left: 18px;
-    color: var(--text-primary);
+.chronology-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
-.exp-points li::before {
-    content: "•";
-    position: absolute;
-    left: 0;
-    color: #008cff;
-    font-weight: 800;
+.chronology-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.36fr) minmax(0, 1fr);
+  gap: 20px 36px;
+  align-items: start;
 }
 
-.timeline-dot {
-    position: absolute;
-    top: 50%;
-    width: 14px;
-    height: 14px;
-    background: #008cff;
-    border-radius: 50%;
-    transform: translateY(-50%);
-    box-shadow: 0 0 15px rgba(0, 140, 255, 0.5);
-    z-index: 2;
+.chronology-marker {
+  position: absolute;
+  left: -34px;
+  top: 8px;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.timeline-item.left .timeline-dot { right: -5.7%; }
-.timeline-item.right .timeline-dot { left: -5.7%; }
+.marker-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ed-terracotta-bright);
+  border: 2px solid var(--ed-bg);
+  box-shadow: 0 0 0 1px var(--ed-terracotta);
+}
 
-@media (max-width: 1024px) {
-    .timeline-line { left: 30px; }
-    .timeline-item { width: calc(100% - 70px); align-self: flex-end; padding: 30px; }
-    .timeline-dot { left: -42px !important; }
+.chronology-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.chronology-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ed-slate-dim);
+}
+
+.chronology-year {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ed-terracotta-bright);
+}
+
+.chronology-company {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ed-ivory-dim);
+}
+
+.chronology-card {
+  padding: 26px 28px;
+  background: var(--ed-charcoal);
+  border: 1px solid var(--ed-border);
+  border-radius: 16px;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-editorial);
+}
+
+.chronology-card:hover {
+  border-color: var(--ed-border-terracotta);
+  transform: translateY(-2px);
+}
+
+.chronology-title {
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ed-ivory);
+  margin-bottom: 14px;
+}
+
+.chronology-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.chronology-points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ed-slate);
+}
+
+.chronology-points li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--ed-terracotta-bright);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .chronology-entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .chronology-axis-wrap {
+    padding-left: 26px;
+  }
+
+  .chronology-marker {
+    left: -26px;
+  }
+
+  .chronology-card {
+    padding: 20px;
+  }
 }

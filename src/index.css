@@ -1,16 +1,13 @@
+@import './styles/tokens.css';
+@import './styles/typography.css';
+
 :root {
-  --bg-primary: #050505;
-  --text-primary: #fcfbf9;
-  --accent: #008cff;
-  --accent-light: #4ade80;
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  line-height: 1.55;
   font-weight: 400;
-
   color-scheme: dark;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-
+  background-color: var(--ed-bg);
+  color: var(--ed-ink);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -23,19 +20,65 @@
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
   margin: 0;
-  background-color: var(--bg-primary);
-  background: var(--bg-primary);
+  background-color: var(--ed-bg);
+  color: var(--ed-ink);
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+::selection {
+  background: var(--ed-terracotta);
+  color: var(--ed-ivory);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ed-terracotta-bright);
+  outline-offset: 3px;
 }
 
 .app-container {
   overflow-x: hidden;
   position: relative;
+  min-height: 100vh;
 }
 
-html {
-  scroll-behavior: smooth;
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 300;
+  background: var(--ed-charcoal);
+  color: var(--ed-ivory);
+  border: 1px solid var(--ed-border-strong);
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

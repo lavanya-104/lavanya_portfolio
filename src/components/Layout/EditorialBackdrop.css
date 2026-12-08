@@ -1,0 +1,52 @@
+.editorial-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--ed-bg);
+  background-image:
+    radial-gradient(circle at 82% 10%, rgba(166, 75, 60, 0.08), transparent 42%),
+    radial-gradient(circle at 14% 38%, rgba(17, 24, 39, 0.85), transparent 54%),
+    radial-gradient(circle at 75% 84%, rgba(137, 147, 164, 0.06), transparent 45%);
+  overflow: hidden;
+}
+
+.editorial-grid-guides {
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+  display: flex;
+  justify-content: space-between;
+}
+
+.guide-line {
+  width: 1px;
+  height: 100%;
+  background: rgba(137, 147, 164, 0.075);
+}
+
+.editorial-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.editorial-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ed-terracotta);
+  transform-origin: 0% 50%;
+  z-index: 200;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .guide-line:nth-child(2) {
+    display: none;
+  }
+}

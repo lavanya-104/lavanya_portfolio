@@ -1,0 +1,67 @@
+.ed-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ed-slate);
+}
+
+.ed-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.ed-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.ed-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  color: var(--ed-ink);
+}
+
+.ed-body {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ed-ink-secondary);
+}
+
+.ed-mono-meta {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--ed-ink-muted);
+}
+
+/* Shared Section Header Frame */
+.ed-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-section-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--ed-ink);
+}
+
+.ed-section-title .ed-serif-italic {
+  color: var(--ed-terracotta-bright);
+  font-size: 1.14em;
+  padding-left: 0.04em;
+}

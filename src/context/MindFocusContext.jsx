@@ -1,33 +1,20 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { MindFocusContext } from './useMindFocus';
+import { useSmoothScroll } from './useSmoothScroll';
 
 export const MindFocusProvider = ({ children }) => {
   const [focusedSkillId, setFocusedSkillId] = useState(null);
   const [focusedSkillName, setFocusedSkillName] = useState(null);
 
-  const scrollToSection = useCallback((sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
-
-  const jumpToProjectsForSkill = useCallback(
-    (skill) => {
-      setFocusedSkillId(skill.id);
-      setFocusedSkillName(skill.name);
-      scrollToSection('projects');
-    },
-    [scrollToSection]
-  );
+  const { scrollTo } = useSmoothScroll();
 
   const jumpToSkillInUniverse = useCallback(
     (skillId, skillName = null) => {
       setFocusedSkillId(skillId);
       setFocusedSkillName(skillName);
-      scrollToSection('skills');
+      scrollTo('skills', { offset: -72, duration: 0.9 });
     },
-    [scrollToSection]
+    [scrollTo]
   );
 
   const clearMindFocus = useCallback(() => {
@@ -35,17 +22,18 @@ export const MindFocusProvider = ({ children }) => {
     setFocusedSkillName(null);
   }, []);
 
+  const value = useMemo(
+    () => ({
+      focusedSkillId,
+      focusedSkillName,
+      jumpToSkillInUniverse,
+      clearMindFocus,
+    }),
+    [focusedSkillId, focusedSkillName, jumpToSkillInUniverse, clearMindFocus]
+  );
+
   return (
-    <MindFocusContext.Provider
-      value={{
-        focusedSkillId,
-        focusedSkillName,
-        setFocusedSkillId,
-        jumpToProjectsForSkill,
-        jumpToSkillInUniverse,
-        clearMindFocus,
-      }}
-    >
+    <MindFocusContext.Provider value={value}>
       {children}
     </MindFocusContext.Provider>
   );

@@ -1,22 +1,15 @@
 import { useRef, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { BadgeCheck, Award, ArrowLeft, ArrowRight } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
+import { useScrollReveal, revealUp } from '../../utils/scrollReveal';
 import './Certifications.css';
 
-const CertCard = ({ cert, index, shouldReduceMotion }) => {
+const CertCard = ({ cert }) => {
   return (
-    <motion.article
-      className="cert-card"
-      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: 36 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 'some' }}
-      transition={{ delay: index * 0.07, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={shouldReduceMotion ? undefined : { scale: 1.04, y: -4, zIndex: 10 }}
-    >
+    <article className="cert-card">
       <div className="cert-media">
         <div className="cert-placeholder">
-          <BadgeCheck className="placeholder-icon" size={48} strokeWidth={1.3} aria-hidden="true" />
+          <BadgeCheck className="placeholder-icon" size={44} strokeWidth={1.3} aria-hidden="true" />
         </div>
       </div>
       <div className="cert-info">
@@ -27,15 +20,28 @@ const CertCard = ({ cert, index, shouldReduceMotion }) => {
           <span className="cert-issuer">{cert.issuer}</span>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 };
 
 const Certifications = () => {
+  const sectionRef = useRef(null);
   const scrollRef = useRef(null);
   const dragRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const [isDragging, setIsDragging] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+
+  useScrollReveal(sectionRef, (_gsap, _ST, scope) => {
+    revealUp(scope.querySelector('.cert-head'), { y: 16, duration: 0.6 });
+    const cards = scope.querySelectorAll('.cert-card');
+    if (cards.length) {
+      revealUp(cards, {
+        trigger: scope.querySelector('.cert-container'),
+        y: 18,
+        duration: 0.55,
+        stagger: 0.05,
+      });
+    }
+  });
 
   const handleWheel = (e) => {
     const el = scrollRef.current;
@@ -75,28 +81,28 @@ const Certifications = () => {
   };
 
   const scrollByStep = (direction) => {
-    scrollRef.current?.scrollBy({ left: direction * 350, behavior: 'smooth' });
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    scrollRef.current?.scrollBy({
+      left: direction * 340,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
   };
 
   return (
-    <section id="certifications" className="cert-section">
+    <section ref={sectionRef} id="certifications" className="cert-section">
       <div className="cert-header-shell">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="ed-section-head cert-head">
           <div>
-            <div className="header-badge">06 // Verified Learning &amp; Certifications</div>
-            <h2 className="section-title">
-              Professional <span className="ed-serif-italic cert-heading-accent">Milestones</span>
+            <span className="ed-label">Verified Learning &amp; Credentials</span>
+            <h2 className="ed-section-title cert-title-top">
+              Certifications &amp; <em>programs</em>
             </h2>
           </div>
 
           <div className="cert-rail-controls">
-            <div className="scroll-hint">Scroll or drag to explore</div>
+            <span className="ed-caption scroll-hint">Scroll or drag to browse</span>
             <div className="cert-nav-buttons">
               <button
                 type="button"
@@ -104,7 +110,7 @@ const Certifications = () => {
                 onClick={() => scrollByStep(-1)}
                 aria-label="Scroll certifications left"
               >
-                <ArrowLeft size={17} />
+                <ArrowLeft size={16} />
               </button>
               <button
                 type="button"
@@ -112,11 +118,11 @@ const Certifications = () => {
                 onClick={() => scrollByStep(1)}
                 aria-label="Scroll certifications right"
               >
-                <ArrowRight size={17} />
+                <ArrowRight size={16} />
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Preserved Netflix-Style Horizontal Certification Carousel */}
@@ -131,13 +137,8 @@ const Certifications = () => {
         aria-label="Horizontal certifications carousel"
       >
         <div className="cert-scroll-wrapper">
-          {portfolioData.certifications.map((c, i) => (
-            <CertCard
-              key={c.title}
-              cert={c}
-              index={i}
-              shouldReduceMotion={shouldReduceMotion}
-            />
+          {portfolioData.certifications.map((c) => (
+            <CertCard key={c.title} cert={c} />
           ))}
         </div>
       </div>

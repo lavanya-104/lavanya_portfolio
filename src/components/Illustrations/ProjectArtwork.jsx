@@ -1,97 +1,165 @@
-const ProjectArtwork = ({ projectId, accent = '#A64B3C' }) => {
+const ProjectArtwork = ({ projectId }) => {
   switch (projectId) {
     case 'hazardeye':
       return (
-        <svg viewBox="0 0 320 190" fill="none" className="project-art-svg" aria-hidden="true">
-          <rect width="320" height="190" fill="#0C1220" />
-          <path d="M24 24H296M24 166H296" stroke="#8993A4" strokeOpacity="0.16" strokeDasharray="4 4" />
-          <circle cx="160" cy="95" r="58" stroke="#8993A4" strokeOpacity="0.32" strokeWidth="1.2" />
-          <circle cx="160" cy="95" r="38" stroke={accent} strokeOpacity="0.7" strokeWidth="1.4" strokeDasharray="5 5" />
-          <path d="M84 95C108 58 212 58 236 95C212 132 108 132 84 95Z" fill="#111827" stroke="#EAE4D8" strokeOpacity="0.75" strokeWidth="1.4" />
-          <circle cx="160" cy="95" r="15" fill={accent} fillOpacity="0.88" stroke="#EAE4D8" strokeWidth="1.3" />
-          <circle cx="160" cy="95" r="4.5" fill="#EAE4D8" />
-          <rect x="26" y="132" width="78" height="22" rx="11" fill="#111827" stroke="#8993A4" strokeOpacity="0.4" strokeWidth="1" />
-          <text x="65" y="146" textAnchor="middle" fill="#EAE4D8" fontFamily="JetBrains Mono, monospace" fontSize="8.5" fontWeight="500">
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#DCEAF4" />
+          <path d="M36 44H384M36 206H384" stroke="#C8CBE8" strokeDasharray="4 4" />
+          <circle cx="210" cy="125" r="76" fill="#F8F5EF" stroke="#BBD8D2" strokeWidth="1.4" />
+          <circle cx="210" cy="125" r="48" stroke="#C7A8BB" strokeWidth="1.4" strokeDasharray="5 5" />
+          <path
+            d="M116 125C148 76 272 76 304 125C272 174 148 174 116 125Z"
+            fill="#F8F5EF"
+            stroke="#123F43"
+            strokeWidth="1.8"
+          />
+          <circle cx="210" cy="125" r="19" fill="#123F43" />
+          <circle cx="210" cy="125" r="6" fill="#DCE8D8" />
+          <rect x="44" y="172" width="96" height="26" rx="13" fill="#F8F5EF" stroke="#BBD8D2" strokeWidth="1.2" />
+          <text x="92" y="189" textAnchor="middle" fill="#123F43" fontFamily="Inter, sans-serif" fontSize="9.5" fontWeight="600">
             OFFLINE SYNC
           </text>
-          <path d="M224 44L258 44L276 62" stroke="#A64B3C" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="276" cy="62" r="3.5" fill="#A64B3C" stroke="#EAE4D8" strokeWidth="1.1" />
+          <path d="M294 58H334L356 80" stroke="#123F43" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="356" cy="80" r="4.5" fill="#C7A8BB" />
         </svg>
       );
 
-    case 'event-countdown':
+    case 'urbancool-ai':
       return (
-        <svg viewBox="0 0 320 190" fill="none" className="project-art-svg" aria-hidden="true">
-          <rect width="320" height="190" fill="#0C1220" />
-          <circle cx="152" cy="95" r="62" fill="#111827" stroke="#8993A4" strokeOpacity="0.45" strokeWidth="1.3" />
-          <circle cx="152" cy="95" r="44" stroke="#8993A4" strokeOpacity="0.28" strokeWidth="1.2" strokeDasharray="3 5" />
-          <path d="M152 95L152 52M152 95L188 112" stroke="#EAE4D8" strokeWidth="2.2" strokeLinecap="round" />
-          <circle cx="152" cy="95" r="5.5" fill="#A64B3C" stroke="#EAE4D8" strokeWidth="1.2" />
-          <rect x="210" y="34" width="84" height="30" rx="8" fill="#111827" stroke="#8993A4" strokeOpacity="0.45" strokeWidth="1.1" />
-          <text x="252" y="53" textAnchor="middle" fill="#EAE4D8" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="500">
-            T-00:42:18
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#DCE8D8" fillOpacity="0.65" />
+          <path d="M40 70L140 48L240 82L340 42L380 76" stroke="#BBD8D2" strokeWidth="1.4" />
+          <path d="M40 120L140 98L240 132L340 92L380 126" stroke="#BBD8D2" strokeWidth="1.4" />
+          <path d="M40 170L140 148L240 182L340 142L380 176" stroke="#BBD8D2" strokeWidth="1.4" />
+          <circle cx="176" cy="122" r="58" fill="#F0DCE5" fillOpacity="0.82" stroke="#C7A8BB" strokeWidth="1.4" />
+          <circle cx="176" cy="122" r="32" fill="#BBD8D2" fillOpacity="0.65" stroke="#123F43" strokeWidth="1.4" />
+          <circle cx="284" cy="144" r="38" fill="#F8F5EF" fillOpacity="0.94" stroke="#BBD8D2" strokeWidth="1.4" />
+          <circle cx="176" cy="122" r="7" fill="#49364F" />
+          <rect x="268" y="42" width="112" height="28" rx="14" fill="#F8F5EF" stroke="#BBD8D2" strokeWidth="1.2" />
+          <text x="324" y="60" textAnchor="middle" fill="#123F43" fontFamily="Inter, sans-serif" fontSize="9.5" fontWeight="600">
+            SPATIAL GRID
           </text>
-          <rect x="34" y="136" width="58" height="16" rx="8" fill="#A64B3C" fillOpacity="0.25" stroke="#A64B3C" strokeWidth="1.1" />
         </svg>
       );
 
-    case 'tourism-platform':
+    case 'vividyou':
       return (
-        <svg viewBox="0 0 320 190" fill="none" className="project-art-svg" aria-hidden="true">
-          <rect width="320" height="190" fill="#0C1220" />
-          <path d="M24 146C72 110 112 152 162 118C210 86 244 128 296 86" stroke="#8993A4" strokeOpacity="0.24" strokeWidth="1.2" />
-          <path d="M24 122C80 86 124 128 176 94C224 62 252 102 296 62" stroke="#B89B72" strokeOpacity="0.7" strokeWidth="1.6" strokeDasharray="5 5" />
-          <path d="M114 78C114 60 128 46 146 46C164 46 178 60 178 78C178 102 146 132 146 132C146 132 114 102 114 78Z" fill="#A64B3C" fillOpacity="0.88" stroke="#EAE4D8" strokeWidth="1.4" />
-          <circle cx="146" cy="76" r="9.5" fill="#111827" stroke="#EAE4D8" strokeWidth="1.3" />
-          <circle cx="242" cy="52" r="15" fill="#111827" stroke="#B89B72" strokeWidth="1.4" />
-          <path d="M242 32V72M222 52H262" stroke="#8993A4" strokeWidth="1" strokeOpacity="0.45" />
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#F0DCE5" fillOpacity="0.72" />
+          <circle cx="164" cy="125" r="64" fill="#F8F5EF" stroke="#C7A8BB" strokeWidth="1.5" />
+          <circle cx="256" cy="125" r="64" fill="#E5DFF2" fillOpacity="0.82" stroke="#49364F" strokeWidth="1.5" />
+          <circle cx="144" cy="116" r="18" fill="#F0DCE5" stroke="#49364F" strokeOpacity="0.28" />
+          <circle cx="188" cy="142" r="18" fill="#DCEAF4" stroke="#49364F" strokeOpacity="0.28" />
+          <circle cx="242" cy="108" r="18" fill="#C7A8BB" stroke="#49364F" strokeOpacity="0.28" />
+          <circle cx="272" cy="148" r="18" fill="#49364F" stroke="#F8F5EF" strokeOpacity="0.5" />
+          <rect x="40" y="34" width="106" height="26" rx="13" fill="#F8F5EF" stroke="#C7A8BB" strokeWidth="1.2" />
+          <text x="93" y="51" textAnchor="middle" fill="#49364F" fontFamily="Inter, sans-serif" fontSize="9.5" fontWeight="600">
+            COLOR THEORY
+          </text>
+        </svg>
+      );
+
+    case 'modular-ugv':
+      return (
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#BBD8D2" fillOpacity="0.34" />
+          <path d="M210 58C268 58 314 88 332 128" stroke="#123F43" strokeWidth="1.6" strokeDasharray="4 4" />
+          <path d="M210 38C284 38 340 76 362 132" stroke="#C8CBE8" strokeWidth="1.5" strokeDasharray="6 4" />
+          <rect x="116" y="114" width="176" height="54" rx="12" fill="#F8F5EF" stroke="#123F43" strokeWidth="1.6" />
+          <rect x="156" y="84" width="84" height="30" rx="8" fill="#DCE8D8" stroke="#123F43" strokeWidth="1.5" />
+          <circle cx="198" cy="99" r="7" fill="#C7A8BB" />
+          <circle cx="148" cy="176" r="22" fill="#123F43" />
+          <circle cx="148" cy="176" r="8" fill="#DCE8D8" />
+          <circle cx="260" cy="176" r="22" fill="#123F43" />
+          <circle cx="260" cy="176" r="8" fill="#DCE8D8" />
+          <line x1="88" y1="198" x2="332" y2="198" stroke="#123F43" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
       );
 
     case 'smart-pill-box':
       return (
-        <svg viewBox="0 0 320 190" fill="none" className="project-art-svg" aria-hidden="true">
-          <rect width="320" height="190" fill="#0C1220" />
-          <rect x="66" y="42" width="188" height="106" rx="18" fill="#111827" stroke="#8993A4" strokeOpacity="0.5" strokeWidth="1.4" />
-          <line x1="128" y1="42" x2="128" y2="148" stroke="#8993A4" strokeOpacity="0.3" strokeWidth="1.2" />
-          <line x1="192" y1="42" x2="192" y2="148" stroke="#8993A4" strokeOpacity="0.3" strokeWidth="1.2" />
-          <line x1="66" y1="95" x2="254" y2="95" stroke="#8993A4" strokeOpacity="0.3" strokeWidth="1.2" />
-          <rect x="82" y="57" width="30" height="22" rx="11" fill="#7D9488" fillOpacity="0.7" stroke="#EAE4D8" strokeOpacity="0.7" strokeWidth="1.2" />
-          <rect x="145" y="110" width="30" height="22" rx="11" fill="#A64B3C" fillOpacity="0.82" stroke="#EAE4D8" strokeOpacity="0.7" strokeWidth="1.2" />
-          <circle cx="223" cy="68" r="11" fill="#172033" stroke="#7D9488" strokeWidth="1.3" />
-          <path d="M218 68L222 72L229 64" stroke="#EAE4D8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#E5DFF2" fillOpacity="0.65" />
+          <rect x="86" y="56" width="248" height="138" rx="20" fill="#F8F5EF" stroke="#49364F" strokeWidth="1.6" />
+          <line x1="168" y1="56" x2="168" y2="194" stroke="#C7A8BB" strokeWidth="1.5" />
+          <line x1="252" y1="56" x2="252" y2="194" stroke="#C7A8BB" strokeWidth="1.5" />
+          <line x1="86" y1="125" x2="334" y2="125" stroke="#C7A8BB" strokeWidth="1.5" />
+          <rect x="108" y="76" width="38" height="28" rx="14" fill="#DCE8D8" stroke="#123F43" strokeWidth="1.4" />
+          <rect x="191" y="144" width="38" height="28" rx="14" fill="#C7A8BB" />
+          <circle cx="293" cy="90" r="14" fill="#DCEAF4" stroke="#123F43" strokeWidth="1.4" />
+          <path d="M287 90L291 94L300 85" stroke="#123F43" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case 'caloriecraft':
+      return (
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#F0DCE5" fillOpacity="0.52" />
+          <circle cx="170" cy="125" r="64" fill="#F8F5EF" stroke="#49364F" strokeWidth="1.5" />
+          <circle cx="170" cy="125" r="44" fill="#E5DFF2" fillOpacity="0.65" stroke="#C7A8BB" strokeWidth="1.3" strokeDasharray="4 4" />
+          <path d="M170 81V125L206 146" stroke="#49364F" strokeWidth="1.6" strokeLinecap="round" />
+          <rect x="256" y="70" width="114" height="110" rx="14" fill="#F8F5EF" stroke="#C8CBE8" strokeWidth="1.4" />
+          <rect x="274" y="92" width="78" height="10" rx="5" fill="#C7A8BB" />
+          <rect x="274" y="114" width="60" height="10" rx="5" fill="#C8CBE8" />
+          <rect x="274" y="136" width="44" height="10" rx="5" fill="#123F43" />
+        </svg>
+      );
+
+    case 'customer-complaint-ai':
+      return (
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#E5DFF2" fillOpacity="0.62" />
+          <rect x="64" y="48" width="292" height="154" rx="16" fill="#F8F5EF" stroke="#49364F" strokeWidth="1.5" />
+          <rect x="86" y="72" width="144" height="14" rx="7" fill="#DCEAF4" stroke="#123F43" strokeWidth="1.2" />
+          <rect x="86" y="98" width="186" height="10" rx="5" fill="#C7A8BB" fillOpacity="0.55" />
+          <rect x="86" y="118" width="152" height="10" rx="5" fill="#BBD8D2" />
+          <circle cx="304" cy="144" r="32" fill="#F0DCE5" stroke="#49364F" strokeWidth="1.4" />
+          <path d="M292 144L300 152L318 134" stroke="#123F43" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="86" y="152" width="108" height="26" rx="13" fill="#123F43" />
+          <text x="140" y="169" textAnchor="middle" fill="#F8F5EF" fontFamily="Inter, sans-serif" fontSize="9.5" fontWeight="600">
+            PATTERN AI
+          </text>
+        </svg>
+      );
+
+    case 'tourism-platform':
+      return (
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#DCEAF4" fillOpacity="0.72" />
+          <path d="M68 178C124 102 184 148 232 94C276 44 328 96 356 68" stroke="#123F43" strokeWidth="1.8" strokeDasharray="5 5" />
+          <circle cx="68" cy="178" r="10" fill="#F8F5EF" stroke="#123F43" strokeWidth="2" />
+          <circle cx="232" cy="94" r="11" fill="#F0DCE5" stroke="#49364F" strokeWidth="2" />
+          <circle cx="356" cy="68" r="12" fill="#BBD8D2" stroke="#123F43" strokeWidth="2" />
+          <rect x="254" y="168" width="114" height="28" rx="14" fill="#F8F5EF" stroke="#BBD8D2" strokeWidth="1.2" />
+          <text x="311" y="186" textAnchor="middle" fill="#123F43" fontFamily="Inter, sans-serif" fontSize="9.5" fontWeight="600">
+            ROUTE DISCOVERY
+          </text>
         </svg>
       );
 
     case 'e-commerce':
       return (
-        <svg viewBox="0 0 320 190" fill="none" className="project-art-svg" aria-hidden="true">
-          <rect width="320" height="190" fill="#0C1220" />
-          <rect x="52" y="34" width="144" height="122" rx="12" fill="#111827" stroke="#8993A4" strokeOpacity="0.45" strokeWidth="1.3" />
-          <rect x="66" y="50" width="116" height="58" rx="7" fill="#7B92B0" fillOpacity="0.16" stroke="#7B92B0" strokeOpacity="0.45" strokeWidth="1.1" />
-          <rect x="66" y="120" width="70" height="8" rx="4" fill="#EAE4D8" fillOpacity="0.7" />
-          <rect x="66" y="135" width="46" height="7" rx="3.5" fill="#A64B3C" />
-          <rect x="176" y="76" width="96" height="78" rx="12" fill="#172033" stroke="#EAE4D8" strokeOpacity="0.55" strokeWidth="1.3" />
-          <path d="M204 76V64C204 53 213 44 224 44C235 44 244 53 244 64V76" stroke="#EAE4D8" strokeOpacity="0.7" strokeWidth="1.5" strokeLinecap="round" />
-          <circle cx="224" cy="115" r="11" fill="#A64B3C" fillOpacity="0.85" stroke="#EAE4D8" strokeWidth="1.2" />
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#E5DFF2" fillOpacity="0.62" />
+          <rect x="86" y="64" width="248" height="122" rx="16" fill="#F8F5EF" stroke="#49364F" strokeWidth="1.5" />
+          <rect x="112" y="88" width="84" height="74" rx="10" fill="#F0DCE5" stroke="#C7A8BB" strokeWidth="1.2" />
+          <rect x="214" y="92" width="96" height="12" rx="6" fill="#C8CBE8" />
+          <rect x="214" y="116" width="72" height="10" rx="5" fill="#DCE8D8" />
+          <rect x="214" y="140" width="58" height="20" rx="10" fill="#123F43" />
         </svg>
       );
 
-    case 'ugv-robotics':
+    case 'event-countdown':
     default:
       return (
-        <svg viewBox="0 0 320 190" fill="none" className="project-art-svg" aria-hidden="true">
-          <rect width="320" height="190" fill="#0C1220" />
-          <path d="M160 44C204 44 240 66 254 98" stroke="#7B92B0" strokeOpacity="0.7" strokeWidth="1.4" strokeDasharray="4 4" />
-          <path d="M160 28C218 28 264 58 280 100" stroke="#A64B3C" strokeOpacity="0.7" strokeWidth="1.3" strokeDasharray="6 4" />
-          <rect x="88" y="88" width="136" height="44" rx="10" fill="#A64B3C" fillOpacity="0.85" stroke="#EAE4D8" strokeOpacity="0.75" strokeWidth="1.4" />
-          <rect x="118" y="64" width="64" height="24" rx="7" fill="#111827" stroke="#EAE4D8" strokeOpacity="0.75" strokeWidth="1.3" />
-          <circle cx="150" cy="76" r="5.5" fill="#7B92B0" stroke="#EAE4D8" strokeWidth="1.2" />
-          <circle cx="112" cy="138" r="17" fill="#111827" stroke="#EAE4D8" strokeOpacity="0.65" strokeWidth="1.3" />
-          <circle cx="112" cy="138" r="6" fill="#EAE4D8" fillOpacity="0.85" />
-          <circle cx="200" cy="138" r="17" fill="#111827" stroke="#EAE4D8" strokeOpacity="0.65" strokeWidth="1.3" />
-          <circle cx="200" cy="138" r="6" fill="#EAE4D8" fillOpacity="0.85" />
-          <line x1="68" y1="156" x2="252" y2="156" stroke="#8993A4" strokeOpacity="0.5" strokeWidth="1.4" strokeLinecap="round" />
+        <svg viewBox="0 0 420 250" fill="none" className="case-art-svg" aria-hidden="true">
+          <rect width="420" height="250" fill="#DCE8D8" fillOpacity="0.58" />
+          <rect x="92" y="68" width="68" height="114" rx="14" fill="#F8F5EF" stroke="#123F43" strokeWidth="1.5" />
+          <rect x="176" y="68" width="68" height="114" rx="14" fill="#F8F5EF" stroke="#49364F" strokeWidth="1.5" />
+          <rect x="260" y="68" width="68" height="114" rx="14" fill="#F8F5EF" stroke="#123F43" strokeWidth="1.5" />
+          <circle cx="126" cy="125" r="14" fill="#F0DCE5" />
+          <circle cx="210" cy="125" r="14" fill="#E5DFF2" />
+          <circle cx="294" cy="125" r="14" fill="#BBD8D2" />
         </svg>
       );
   }

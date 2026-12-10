@@ -1,18 +1,108 @@
-import { useRef, useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Sparkles, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCw, Sparkles } from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
 import { skillCategories } from '../../data/skillsData';
 import { useMindFocus } from '../../context/useMindFocus';
+import { useScrollReveal, revealUp } from '../../utils/scrollReveal';
 import ProjectArtwork from '../Illustrations/ProjectArtwork';
+import ProjectsAvatar from './ProjectsAvatar';
 import './Projects.css';
 
+const ORDERED_PROJECT_IDS = [
+  'vividyou',
+  'hazardeye',
+  'modular-ugv',
+  'urbancool-ai',
+  'customer-complaint-ai',
+  'tourism-platform',
+  'e-commerce',
+  'smart-pill-box',
+  'caloriecraft',
+  'event-countdown',
+];
+
+const SKILL_ALIAS_RULES = [
+  { match: (label) => label.includes('react native'), id: 'react-native' },
+  { match: (label) => label.includes('react'), id: 'react' },
+  { match: (label) => label.includes('asp.net'), id: 'aspnet-core' },
+  { match: (label) => label.includes('tailwind'), id: 'tailwind' },
+  { match: (label) => label.includes('postgresql'), id: 'postgresql' },
+  { match: (label) => label === 'js' || label.includes('javascript'), id: 'javascript' },
+  { match: (label) => label.includes('node.js'), id: 'nodejs' },
+  { match: (label) => label.includes('arduino') || label.includes('esp8266'), id: 'arduino' },
+  { match: (label) => label.includes('sqlite'), id: 'sqlite' },
+  { match: (label) => label === 'sql', id: 'sql' },
+  { match: (label) => label === 'css', id: 'css' },
+  { match: (label) => label === 'html', id: 'html' },
+  { match: (label) => label === 'python', id: 'python' },
+  { match: (label) => label === 'c++', id: 'cpp' },
+  { match: (label) => label.includes('pytorch'), id: 'pytorch' },
+  { match: (label) => label.includes('hugging face'), id: 'hugging-face' },
+  { match: (label) => label.includes('recommendation'), id: 'recommendation-systems' },
+  { match: (label) => label.includes('computer vision'), id: 'computer-vision' },
+  { match: (label) => label.includes('generative ai'), id: 'generative-ai' },
+  { match: (label) => label.includes('data analysis'), id: 'data-analysis' },
+  { match: (label) => label.includes('nlp'), id: 'nlp' },
+  { match: (label) => label.includes('ai/ml'), id: 'machine-learning' },
+];
+
+const SKILL_NAME_BY_LOWER = new Map(
+  skillCategories.flatMap((c) => c.skills.map((s) => [s.name.toLowerCase(), s.id]))
+);
+
+const resolveSkillId = (techLabel) => {
+  const normalized = techLabel.toLowerCase();
+  const matchedRule = SKILL_ALIAS_RULES.find((rule) => rule.match(normalized));
+  return matchedRule ? matchedRule.id : SKILL_NAME_BY_LOWER.get(normalized) ?? null;
+};
+
+const buildOrderedProjects = () => {
+  const byId = new Map();
+  portfolioData.caseStudies.forEach((p) => {
+    byId.set(p.id, { ...p });
+  });
+  portfolioData.otherProjects.forEach((p) => {
+    byId.set(p.id, {
+      id: p.id,
+      number: p.number || '',
+      tier: p.tier || 'Selected',
+      title: p.title,
+      category: p.cat,
+      highlight: p.highlight,
+      tech: p.tech,
+      linkedSkills: p.linkedSkills,
+      summary: p.desc,
+      problem: null,
+      features: null,
+      contribution: null,
+      repoUrl: null,
+      liveUrl: null,
+    });
+  });
+
+  return ORDERED_PROJECT_IDS.map((id) => byId.get(id)).filter(Boolean);
+};
+
+const getVisibleCardsCount = (width) => {
+  if (width <= 640) return 1;
+  if (width <= 1080) return 2;
+  return 4;
+};
+
 const Projects = () => {
-  const scrollRef = useRef(null);
-  const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0, moved: false });
+  const sectionRef = useRef(null);
+  const railRef = useRef(null);
+  const dragStateRef = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
+
+  const [flippedIds, setFlippedIds] = useState({});
+  const [activePage, setActivePage] = useState(0);
+  const [cardsPerView, setCardsPerView] = useState(() =>
+    typeof window !== 'undefined' ? getVisibleCardsCount(window.innerWidth) : 4
+  );
   const [isDragging, setIsDragging] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const shouldReduceMotion = useReducedMotion();
+
+  const projects = useMemo(() => buildOrderedProjects(), []);
+  const pageCount = Math.max(1, Math.ceil(projects.length / cardsPerView));
 
   const {
     focusedSkillId,
@@ -21,23 +111,68 @@ const Projects = () => {
     clearMindFocus,
   } = useMindFocus();
 
-  const allSkillLookup = skillCategories.flatMap((c) =>
-    c.skills.map((s) => ({ id: s.id, name: s.name }))
+  useScrollReveal(sectionRef, (_gsap, _ST, scope) => {
+    revealUp(scope.querySelector('.ed-section-head'), { y: 16, duration: 0.6 });
+  });
+
+  useEffect(() => {
+    const handleResize = () => {
+      const nextCount = getVisibleCardsCount(window.innerWidth);
+      setCardsPerView(nextCount);
+      const nextPages = Math.max(1, Math.ceil(projects.length / nextCount));
+      setActivePage((prev) => Math.min(prev, nextPages - 1));
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => window.removeEventListener('resize', handleResize);
+  }, [projects.length]);
+
+  const getPageTargetLeft = useCallback(
+    (rail, pageIdx) => {
+      const clamped = Math.max(0, Math.min(pageCount - 1, pageIdx));
+      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      if (pageCount <= 1 || clamped === 0) return 0;
+      if (clamped >= pageCount - 1) return maxScroll;
+      const cards = rail.querySelectorAll('.project-flip-card');
+      const anchorIndex = Math.min(Math.max(0, cards.length - cardsPerView), clamped * cardsPerView);
+      const targetCard = cards[anchorIndex];
+      if (!targetCard) return (clamped / (pageCount - 1)) * maxScroll;
+      const padLeft = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+      const left = rail.scrollLeft + (targetCard.getBoundingClientRect().left - rail.getBoundingClientRect().left) - padLeft;
+      return Math.min(maxScroll, Math.max(0, left));
+    },
+    [cardsPerView, pageCount]
   );
 
-  // Find matching skill ID for a card's tech badge label
-  const resolveSkillId = (techLabel) => {
-    const normalized = techLabel.toLowerCase();
-    if (normalized.includes('react')) return 'react';
-    if (normalized === 'js' || normalized.includes('javascript')) return 'javascript';
-    if (normalized === 'node') return 'nodejs';
-    if (normalized === 'sqlite') return 'sqlite';
-    if (normalized === 'sql') return 'sql';
-    if (normalized === 'css') return 'css';
-    if (normalized === 'python') return 'python';
-    if (normalized === 'c++') return 'cpp';
-    const found = allSkillLookup.find((s) => s.name.toLowerCase() === normalized);
-    return found ? found.id : null;
+  const syncPageFromScroll = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    let closestPage = 0;
+    let smallestDist = Infinity;
+    for (let i = 0; i < pageCount; i += 1) {
+      const target = getPageTargetLeft(rail, i);
+      const dist = Math.abs(rail.scrollLeft - target);
+      if (dist < smallestDist) {
+        smallestDist = dist;
+        closestPage = i;
+      }
+    }
+    setActivePage(closestPage);
+  }, [getPageTargetLeft, pageCount]);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return undefined;
+    rail.addEventListener('scroll', syncPageFromScroll, { passive: true });
+    return () => rail.removeEventListener('scroll', syncPageFromScroll);
+  }, [syncPageFromScroll]);
+
+  const scrollToPage = (pageIdx) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const clamped = Math.max(0, Math.min(pageCount - 1, pageIdx));
+    const targetLeft = getPageTargetLeft(rail, clamped);
+    rail.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    setActivePage(clamped);
   };
 
   const isProjectMatch = (project) => {
@@ -46,311 +181,319 @@ const Projects = () => {
   };
 
   const matchCount = focusedSkillId
-    ? portfolioData.projects.filter((p) => isProjectMatch(p)).length
-    : portfolioData.projects.length;
+    ? projects.filter((p) => isProjectMatch(p)).length
+    : projects.length;
 
-  // Close modal on Escape
   useEffect(() => {
-    if (!selectedProject) return undefined;
-    const handleKey = (e) => {
-      if (e.key === 'Escape') setSelectedProject(null);
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [selectedProject]);
-
-  // Smart wheel scroll: scroll horizontally only while inside track bounds
-  const handleWheel = (e) => {
-    const el = scrollRef.current;
-    if (!el || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-
-    const atStart = el.scrollLeft <= 1 && e.deltaY < 0;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 && e.deltaY > 0;
-
-    if (!atStart && !atEnd) {
-      el.scrollLeft += e.deltaY;
-      e.preventDefault();
+    if (!focusedSkillId || !railRef.current) return;
+    const matchIndex = projects.findIndex((p) => p.linkedSkills?.includes(focusedSkillId));
+    if (matchIndex >= 0) {
+      const targetPage = Math.floor(matchIndex / cardsPerView);
+      const left = getPageTargetLeft(railRef.current, targetPage);
+      railRef.current.scrollTo({ left, behavior: 'smooth' });
     }
+  }, [focusedSkillId, projects, cardsPerView, getPageTargetLeft]);
+
+  const toggleFlip = (projectId) => {
+    if (dragStateRef.current.moved) return;
+    setFlippedIds((prev) => ({
+      ...prev,
+      [projectId]: !prev[projectId],
+    }));
   };
 
-  // Real click-and-drag scrolling
   const handlePointerDown = (e) => {
-    if (e.button !== 0 || e.target.closest('button, a')) return;
-    const el = scrollRef.current;
-    if (!el) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const rail = railRef.current;
+    if (!rail) return;
     dragStateRef.current = {
-      isDown: true,
-      startX: e.pageX - el.offsetLeft,
-      scrollLeft: el.scrollLeft,
+      active: true,
+      startX: e.clientX,
+      startScrollLeft: rail.scrollLeft,
       moved: false,
     };
-    setIsDragging(true);
   };
 
   const handlePointerMove = (e) => {
-    const state = dragStateRef.current;
-    const el = scrollRef.current;
-    if (!state.isDown || !el) return;
-    const x = e.pageX - el.offsetLeft;
-    const walk = (x - state.startX) * 1.25;
-    if (Math.abs(walk) > 6) state.moved = true;
-    el.scrollLeft = state.scrollLeft - walk;
+    if (!dragStateRef.current.active) return;
+    const rail = railRef.current;
+    if (!rail) return;
+    const dx = e.clientX - dragStateRef.current.startX;
+    if (Math.abs(dx) > 6) {
+      dragStateRef.current.moved = true;
+      setIsDragging(true);
+    }
+    rail.scrollLeft = dragStateRef.current.startScrollLeft - dx;
   };
 
-  const endDrag = () => {
-    dragStateRef.current.isDown = false;
-    setIsDragging(false);
-  };
-
-  const scrollByCards = (direction) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollBy({ left: direction * 390, behavior: 'smooth' });
+  const handlePointerEnd = () => {
+    dragStateRef.current.active = false;
+    setTimeout(() => {
+      dragStateRef.current.moved = false;
+      setIsDragging(false);
+    }, 0);
   };
 
   return (
-    <section id="projects" className="exhibition-section">
-      <div className="exhibition-inner">
-        <motion.div
-          className="exhibition-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 'some' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="exhibition-title-wrap">
-            <span className="ed-eyebrow exhibition-eyebrow">05 // SELECTED WORK</span>
-            <h2 className="exhibition-title">
-              Studio <span className="ed-serif-italic exhibition-accent">Exhibition</span>
+    <section ref={sectionRef} id="projects" className="projects-section">
+      <div className="projects-inner">
+        <div className="ed-section-head projects-head">
+          <div className="projects-head-copy">
+            <span className="ed-label">Projects &amp; Case Studies</span>
+            <h2 className="ed-section-title projects-title">
+              Selected builds &amp; <em>applied systems</em>
             </h2>
           </div>
 
-          <div className="exhibition-controls">
-            <span className="exhibition-hint">Scroll, drag, or inspect cards</span>
-            <div className="rail-nav-buttons">
+          <ProjectsAvatar sectionRef={sectionRef} />
+
+          <div className="projects-nav-cluster">
+            <span className="ed-caption projects-hint">
+              Hover or tap any card to flip for full details
+            </span>
+            <div className="projects-arrows">
               <button
                 type="button"
-                className="rail-arrow-btn"
-                onClick={() => scrollByCards(-1)}
-                aria-label="Scroll projects left"
+                className="projects-arrow-btn"
+                onClick={() => scrollToPage(activePage - 1)}
+                disabled={activePage === 0}
+                aria-label="Previous projects"
               >
-                <ArrowLeft size={18} />
+                <ArrowLeft size={16} aria-hidden="true" />
               </button>
               <button
                 type="button"
-                className="rail-arrow-btn"
-                onClick={() => scrollByCards(1)}
-                aria-label="Scroll projects right"
+                className="projects-arrow-btn"
+                onClick={() => scrollToPage(activePage + 1)}
+                disabled={activePage >= pageCount - 1}
+                aria-label="Next projects"
               >
-                <ArrowRight size={18} />
+                <ArrowRight size={16} aria-hidden="true" />
               </button>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* MindFocus Cross-Section Banner */}
         {focusedSkillId && (
           <div className="mind-connection-bar" role="status" aria-live="polite">
             <div className="mind-connection-text">
               <Sparkles size={15} aria-hidden="true" />
               <span>
-                Connected from Skill Universe: <strong>{focusedSkillName || focusedSkillId}</strong> ({matchCount}{' '}
-                {matchCount === 1 ? 'project' : 'projects'} highlighted)
+                Filtered from Skills: <strong>{focusedSkillName || focusedSkillId}</strong> ({matchCount}{' '}
+                {matchCount === 1 ? 'project' : 'projects'} matched)
               </span>
             </div>
             <button type="button" className="mind-clear-btn" onClick={clearMindFocus}>
-              Show all work
+              Show all
             </button>
           </div>
         )}
-      </div>
 
-      {/* Horizontal Exhibition Rail */}
-      <div
-        ref={scrollRef}
-        className={`exhibition-rail ${isDragging ? 'is-dragging' : ''}`}
-        onWheel={handleWheel}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={endDrag}
-        onPointerLeave={endDrag}
-        aria-label="Horizontal project gallery"
-      >
-        <div className="exhibition-track">
-          {portfolioData.projects.map((project, index) => {
+        {/* Horizontal 4-Card Edge-to-Edge Sliding Gallery with Flip Cards */}
+        <div
+          ref={railRef}
+          className={`projects-carousel-rail ${isDragging ? 'is-dragging' : ''}`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerEnd}
+          onPointerLeave={handlePointerEnd}
+          onPointerCancel={handlePointerEnd}
+          aria-label="Projects horizontal gallery"
+        >
+          {projects.map((project, idx) => {
+            const isFlipped = Boolean(flippedIds[project.id]);
             const matched = isProjectMatch(project);
+            const tierSlug = project.tier.toLowerCase().replace(/\s+/g, '-');
+            const frontTech = project.tech.slice(0, 3);
+
             return (
-              <motion.article
+              <article
                 key={project.id}
-                className={`exhibition-card ${project.isHighlight ? 'is-highlight' : ''} ${
-                  focusedSkillId && !matched ? 'is-dimmed' : ''
-                } ${focusedSkillId && matched ? 'is-mind-matched' : ''}`}
-                style={{ '--card-accent': project.accent }}
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 'some' }}
-                transition={{ delay: index * 0.06, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-                onClick={() => {
-                  if (!dragStateRef.current.moved) {
-                    setSelectedProject(project);
-                  }
-                }}
+                className={`project-flip-card is-tier-${tierSlug} is-accent-${idx % 4} ${
+                  isFlipped ? 'is-flipped' : ''
+                } ${focusedSkillId && !matched ? 'is-dimmed' : ''} ${
+                  focusedSkillId && matched ? 'is-matched' : ''
+                }`}
               >
-                <div className="exhibition-card-top">
-                  <span className="exhibition-num">{project.number}</span>
-                  <span className="exhibition-cat">{project.cat}</span>
-                </div>
-
-                <div className="exhibition-media">
-                  <ProjectArtwork projectId={project.id} accent={project.accent} />
-                </div>
-
-                <div className="exhibition-body">
-                  <h3 className="exhibition-card-title">{project.title}</h3>
-                  <p className="exhibition-card-desc">{project.desc}</p>
-
-                  <div className="exhibition-card-footer">
-                    <div className="exhibition-tech-list">
-                      {project.tech.map((tech) => {
-                        const skillId = resolveSkillId(tech);
-                        return skillId ? (
-                          <button
-                            key={tech}
-                            type="button"
-                            className="exhibition-tech-chip is-linkable"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              jumpToSkillInUniverse(skillId, tech);
-                            }}
-                            title={`Locate ${tech} in Skill Universe`}
-                          >
-                            {tech}
-                          </button>
-                        ) : (
-                          <span key={tech} className="exhibition-tech-chip">
-                            {tech}
-                          </span>
-                        );
-                      })}
+                <div
+                  className="project-flip-inner"
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={isFlipped}
+                  aria-label={`${project.title} project card. ${
+                    isFlipped ? 'Showing back details. Activate to show front.' : 'Activate to flip for details.'
+                  }`}
+                  onClick={() => toggleFlip(project.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleFlip(project.id);
+                    }
+                  }}
+                >
+                  {/* FRONT FACE */}
+                  <div className="project-card-face is-front">
+                    <div className="pcard-top-row">
+                      <span className={`pcard-tier-badge is-${tierSlug}`}>{project.tier}</span>
+                      <span className="pcard-cat">{project.category}</span>
                     </div>
 
-                    <button
-                      type="button"
-                      className="exhibition-inspect-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedProject(project);
-                      }}
-                      aria-label={`Inspect details for ${project.title}`}
-                    >
-                      <span>Notes</span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </button>
+                    <div className="pcard-artwork-frame">
+                      <ProjectArtwork projectId={project.id} />
+                    </div>
+
+                    <div className="pcard-front-body">
+                      <h3 className="pcard-title">
+                        {project.title}
+                        {project.subtitle && (
+                          <span className="pcard-subtitle"> · {project.subtitle}</span>
+                        )}
+                      </h3>
+                      <p className="pcard-summary">{project.summary}</p>
+                    </div>
+
+                    <div className="pcard-front-footer">
+                      {project.highlight && (
+                        <p className="pcard-highlight">{project.highlight}</p>
+                      )}
+                      <div className="pcard-bottom-strip">
+                        <div className="pcard-tech-row">
+                          {frontTech.map((t) => (
+                            <span key={t} className="pcard-tech-pill">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                        <span className="pcard-flip-cue" aria-hidden="true">
+                          <RotateCw size={13} />
+                          <span>Details</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* BACK FACE */}
+                  <div className="project-card-face is-back">
+                    <div className="pcard-back-head">
+                      <div>
+                        <span className="pcard-back-meta">
+                          {project.number ? `${project.number} · ` : ''}
+                          {project.tier}
+                        </span>
+                        <h3 className="pcard-back-title">{project.title}</h3>
+                      </div>
+                      <span className="pcard-flip-cue" aria-hidden="true">
+                        <RotateCw size={13} />
+                        <span>Front</span>
+                      </span>
+                    </div>
+
+                    <div className="pcard-back-scroll">
+                      <div className="pcard-back-block">
+                        <span className="pcard-back-label">Overview</span>
+                        <p className="pcard-back-text">{project.summary}</p>
+                      </div>
+
+                      {project.problem && (
+                        <div className="pcard-back-block">
+                          <span className="pcard-back-label">Problem Addressed</span>
+                          <p className="pcard-back-text">{project.problem}</p>
+                        </div>
+                      )}
+
+                      {project.features && project.features.length > 0 && (
+                        <div className="pcard-back-block">
+                          <span className="pcard-back-label">Key Features</span>
+                          <ul className="pcard-back-features">
+                            {project.features.map((feat) => (
+                              <li key={feat}>{feat}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {project.contribution && (
+                        <div className="pcard-back-block">
+                          <span className="pcard-back-label">My Contribution</span>
+                          <p className="pcard-back-text">{project.contribution}</p>
+                        </div>
+                      )}
+
+                      <div className="pcard-back-block">
+                        <span className="pcard-back-label">Technology Stack</span>
+                        <div className="pcard-tech-row">
+                          {project.tech.map((tech) => {
+                            const skillId = resolveSkillId(tech);
+                            return skillId ? (
+                              <button
+                                key={tech}
+                                type="button"
+                                className="pcard-tech-pill is-linkable"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  jumpToSkillInUniverse(skillId, tech);
+                                }}
+                                title={`Locate ${tech} in Skills`}
+                              >
+                                {tech}
+                              </button>
+                            ) : (
+                              <span key={tech} className="pcard-tech-pill">
+                                {tech}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pcard-back-footer">
+                      {project.liveUrl || project.repoUrl ? (
+                        <a
+                          href={project.liveUrl || project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pcard-ext-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span>{project.liveUrl ? 'Live preview' : 'Repository'}</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <a
+                          href={portfolioData.contact.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pcard-ext-link"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span>GitHub Profile</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>
+
+        {/* Pagination Dots */}
+        <div className="projects-pagination" role="tablist" aria-label="Project gallery pages">
+          {Array.from({ length: pageCount }).map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              role="tab"
+              aria-selected={activePage === idx}
+              aria-label={`Page ${idx + 1} of ${pageCount}`}
+              className={`projects-dot ${activePage === idx ? 'is-active' : ''}`}
+              onClick={() => scrollToPage(idx)}
+            />
+          ))}
+        </div>
       </div>
-
-      {/* Quick-Inspect Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            className="exhibition-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="project-modal-title"
-              className="exhibition-modal"
-              initial={{ opacity: 0, y: 20, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.97 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="modal-header">
-                <div>
-                  <span className="ed-eyebrow">
-                    PLATE {selectedProject.number} · {selectedProject.cat}
-                  </span>
-                  <h3 id="project-modal-title" className="modal-title">
-                    {selectedProject.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  className="modal-close-btn"
-                  onClick={() => setSelectedProject(null)}
-                  aria-label="Close project notes"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              <div className="modal-artwork">
-                <ProjectArtwork projectId={selectedProject.id} accent={selectedProject.accent} />
-              </div>
-
-              <p className="modal-desc">{selectedProject.desc}</p>
-
-              <div className="modal-skills-block">
-                <span className="ed-eyebrow">Related Nodes in Skill Universe</span>
-                <div className="modal-skill-links">
-                  {selectedProject.tech.map((tech) => {
-                    const skillId = resolveSkillId(tech);
-                    return skillId ? (
-                      <button
-                        key={tech}
-                        type="button"
-                        className="exhibition-tech-chip is-linkable"
-                        onClick={() => {
-                          setSelectedProject(null);
-                          jumpToSkillInUniverse(skillId, tech);
-                        }}
-                      >
-                        <span>{tech} → View in Skills</span>
-                      </button>
-                    ) : (
-                      <span key={tech} className="exhibition-tech-chip">
-                        {tech}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="modal-links-footer">
-                {selectedProject.repoUrl || selectedProject.liveUrl ? (
-                  <div className="modal-external-links">
-                    {selectedProject.repoUrl && (
-                      <a href={selectedProject.repoUrl} target="_blank" rel="noopener noreferrer">
-                        Repository <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                    {selectedProject.liveUrl && (
-                      <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer">
-                        Live Demo <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                  </div>
-                ) : (
-                  <span className="ed-mono-meta">
-                    Case notes published · Repository &amp; live demo links not yet linked
-                  </span>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };

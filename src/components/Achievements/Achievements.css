@@ -1,57 +1,88 @@
-.achievements-section {
-    padding: 120px 60px;
-    background: transparent;
-    position: relative;
-    z-index: 2;
+.milestones-section {
+  position: relative;
+  z-index: 2;
+  padding: clamp(20px, 2.4vw, 32px) var(--page-gutter);
+  background: var(--pr-sage);
 }
 
-.achievements-container {
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: center;
+.milestones-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.achievements-section .section-title {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 60px;
-    background: linear-gradient(135deg, var(--text-primary) 0%, rgba(255, 255, 255, 0.4) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+.milestones-title {
+  margin-top: 4px;
 }
 
-.achievements-list {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.achievement-card {
-    padding: 40px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 24px;
-    backdrop-filter: blur(10px);
-    transition: transform 0.4s ease, border-color 0.4s ease;
+.milestone-card {
+  padding: 18px 20px;
+  background: var(--pr-ivory);
+  border: 1px solid rgba(187, 216, 210, 0.85);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(18, 63, 67, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s var(--ease-editorial), transform 0.25s var(--ease-editorial);
 }
 
-.achievement-card:hover { border-color: rgba(0, 140, 255, 0.3); }
-
-.achievement-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 15px;
-    color: var(--text-primary);
+.milestone-card:hover {
+  border-color: var(--pr-deep-teal);
+  box-shadow: 0 14px 32px rgba(73, 54, 79, 0.12);
+  transform: translateY(-2px);
 }
 
-.achievement-desc {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    opacity: 0.6;
-    font-weight: 300;
+.milestone-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-@media (max-width: 768px) {
-    .achievement-title { font-size: 1.4rem; }
-    .achievement-card { padding: 30px; }
+
+.milestone-cat {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--pr-periwinkle);
+  color: var(--pr-plum-ink);
+}
+
+.milestone-period {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(73, 54, 79, 0.74);
+}
+
+.milestone-title {
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--pr-deep-teal);
+}
+
+.milestone-desc {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: rgba(73, 54, 79, 0.84);
+}
+
+@media (max-width: 920px) {
+  .milestones-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,13 +1,40 @@
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './EditorialBackdrop.css';
 
+gsap.registerPlugin(ScrollTrigger);
+
 const EditorialBackdrop = () => {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
+  const progressBarRef = useRef(null);
+
+  useEffect(() => {
+    const bar = progressBarRef.current;
+    if (!bar) return undefined;
+
+    const appContainer = document.querySelector('.app-container') || document.body;
+
+    const ctx = gsap.context(() => {
+      const applyProgress = (p) => {
+        const clamped = Math.max(0, Math.min(1, p));
+        bar.style.transform = `scaleX(${clamped})`;
+        bar.dataset.progress = clamped.toFixed(3);
+      };
+
+      applyProgress(0);
+
+      ScrollTrigger.create({
+        trigger: appContainer,
+        start: 'top top',
+        end: 'bottom bottom',
+        invalidateOnRefresh: true,
+        onUpdate: (self) => applyProgress(self.progress),
+        onRefresh: (self) => applyProgress(self.progress),
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <>
@@ -17,24 +44,10 @@ const EditorialBackdrop = () => {
           <span className="guide-line" />
           <span className="guide-line" />
         </div>
-        <svg className="editorial-grain" width="100%" height="100%">
-          <filter id="editorial-paper-grain">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.8"
-              numOctaves="3"
-              stitchTiles="stitch"
-            />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#editorial-paper-grain)" opacity="0.035" />
-        </svg>
       </div>
-      <motion.div
-        className="editorial-progress-bar"
-        style={{ scaleX }}
-        aria-hidden="true"
-      />
+
+      {/* Top Editorial Reading Progress Bar driven by GSAP ScrollTrigger */}
+      <div ref={progressBarRef} className="editorial-progress-bar" aria-hidden="true" />
     </>
   );
 };

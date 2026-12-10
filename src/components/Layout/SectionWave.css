@@ -1,0 +1,78 @@
+:root {
+  --wave-h: clamp(10px, 5.8vw, 1900px);
+}
+
+.section-wave {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: var(--wave-h);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Sub-pixel safety bleed on solid non-overlapping seams */
+.section-wave.overlap-none {
+  margin-top: -1px;
+  margin-bottom: -1px;
+}
+
+.section-wave.overlap-top {
+  margin-top: calc(var(--wave-h) * -1);
+  margin-bottom: -1px;
+  z-index: 3;
+}
+
+.section-wave.overlap-bottom {
+  margin-top: -1px;
+  margin-bottom: calc(var(--wave-h) * -1);
+  z-index: 3;
+}
+
+/* Compensate padding ONLY where waves overlap gradient sections so visual spacing stays identical */
+.skills-wave-envelope > .skills-section {
+  padding-top: calc(clamp(20px, 2.4vw, 32px) + var(--wave-h));
+  padding-bottom: calc(clamp(20px, 2.4vw, 32px) + var(--wave-h));
+}
+
+.contact-wave-envelope > .closing-stage .contact-section {
+  padding-top: calc(clamp(22px, 2.8vw, 36px) + var(--wave-h));
+}
+
+.section-wave-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.section-wave-depth-edge {
+  filter:
+    drop-shadow(0 -3px 4px rgba(18, 63, 67, 0.24))
+    drop-shadow(0 -7px 10px rgba(18, 63, 67, 0.14))
+    drop-shadow(0 3px 4px rgba(18, 63, 67, 0.24))
+    drop-shadow(0 7px 10px rgba(18, 63, 67, 0.14));
+}
+
+@media (max-width: 960px) {
+  .contact-wave-envelope > .closing-stage .contact-section {
+    padding-top: calc(24px + var(--wave-h));
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --wave-h: clamp(36px, 7.2vw, 54px);
+  }
+}
+
+@media (max-width: 600px) {
+  .skills-wave-envelope > .skills-section {
+    padding-top: calc(20px + var(--wave-h));
+    padding-bottom: calc(20px + var(--wave-h));
+  }
+
+  .contact-wave-envelope > .closing-stage .contact-section {
+    padding-top: calc(20px + var(--wave-h));
+  }
+}

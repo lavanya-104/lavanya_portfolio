@@ -1,0 +1,9 @@
+{
+  "cols": 8,
+  "rows": 5,
+  "cellW": 360,
+  "cellH": 640,
+  "frameCount": 40,
+  "transparent": true,
+  "model": "briaai/RMBG-1.4"
+}

@@ -1,196 +1,468 @@
-.chronology-section {
+.exp-section {
   position: relative;
   z-index: 2;
-  padding: var(--section-space) var(--page-gutter);
+  padding: clamp(16px, 2.2vw, 28px) 0;
+  background-color: var(--ca-petrol);
+  background-image:
+    radial-gradient(circle at 12% 35%, rgba(170, 160, 232, 0.14), transparent 46%),
+    radial-gradient(circle at 86% 72%, rgba(231, 123, 104, 0.11), transparent 48%);
+  overflow-x: clip;
 }
 
-.chronology-inner {
+/* Scoped Section Header Colours Strictly Matching Petrol Studio Palette */
+.exp-section .ed-section-head {
+  border-bottom-color: var(--ca-border-dark);
+}
+
+.exp-section .ed-label {
+  color: var(--ca-chartreuse);
+}
+
+.exp-section .ed-section-title {
+  color: var(--ca-parchment);
+}
+
+.exp-section .ed-section-title em {
+  color: var(--ca-coral);
+}
+
+.exp-section .ed-caption {
+  color: var(--ca-ink-dark-muted);
+}
+
+.exp-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.exp-header-shell {
+  width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+  padding: 0 var(--page-gutter);
 }
 
-.chronology-header {
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--ed-border);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.exp-title {
+  margin-top: 4px;
 }
 
-.chronology-eyebrow {
-  color: var(--ed-terracotta-bright);
-  font-weight: 500;
-}
-
-.chronology-heading {
-  font-family: var(--font-sans);
-  font-size: clamp(2.1rem, 4.2vw, 3.25rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: var(--ed-ivory);
-}
-
-.chronology-accent {
-  color: var(--ed-terracotta-bright);
-  font-size: 1.14em;
-}
-
-/* Architectural Vertical Rail Layout */
-.chronology-axis-wrap {
-  position: relative;
-  padding-left: 34px;
-}
-
-.chronology-rail {
-  position: absolute;
-  left: 7px;
-  top: 12px;
-  bottom: 12px;
-  width: 2px;
-  pointer-events: none;
-}
-
-.rail-track {
-  position: absolute;
-  inset: 0;
-  background: var(--ed-border);
-}
-
-.rail-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--ed-terracotta);
-  transform-origin: top center;
-}
-
-.chronology-list {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.chronology-entry {
-  position: relative;
+/* Two-Column Full-Width Edge-to-Edge Split: Avatar Flush Left | Timeline Flush Right */
+.exp-split {
+  width: 100%;
   display: grid;
-  grid-template-columns: minmax(210px, 0.36fr) minmax(0, 1fr);
-  gap: 20px 36px;
-  align-items: start;
+  grid-template-columns: clamp(340px, 36vw, 560px) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+  align-items: center;
 }
 
-.chronology-marker {
-  position: absolute;
-  left: -34px;
-  top: 8px;
-  width: 16px;
-  height: 16px;
+/* Left Column — Flush Left-Edge Transparent Avatar Video (No Border or Card) */
+.exp-avatar-col {
+  min-width: 0;
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
-.marker-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--ed-terracotta-bright);
-  border: 2px solid var(--ed-bg);
-  box-shadow: 0 0 0 1px var(--ed-terracotta);
+.exp-avatar-stage {
+  width: 100%;
+  background: transparent;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%),
+    linear-gradient(to right, #000 0%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%),
+    linear-gradient(to right, #000 0%, #000 96%, transparent 100%);
+  mask-composite: intersect;
 }
 
-.chronology-meta {
+.exp-avatar-stage.is-ready {
+  opacity: 1;
+}
+
+.exp-avatar-media {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+  background: transparent;
+}
+
+/* Right Column — Full-Bleed Rightward Scrollable Flex Timeline */
+.exp-timeline-col {
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.exp-progress-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: clamp(16px, 2.5vw, 36px);
+}
+
+.exp-progress-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: rgba(243, 235, 221, 0.24);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.exp-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ca-coral);
+  transform-origin: 0% 50%;
+  transition: transform 0.16s ease-out;
+}
+
+.exp-milestones {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
-  padding-top: 2px;
+  flex-shrink: 0;
 }
 
-.chronology-num {
-  font-family: var(--font-mono);
+.exp-milestone-dot {
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(243, 235, 221, 0.32);
+  background: rgba(243, 235, 221, 0.12);
+  color: var(--ca-parchment);
   font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: var(--ed-slate-dim);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.chronology-year {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--ed-terracotta-bright);
+.exp-milestone-dot:hover {
+  border-color: var(--ca-coral);
+  background: rgba(231, 123, 104, 0.24);
+  color: var(--ca-parchment);
 }
 
-.chronology-company {
-  font-size: 0.92rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--ed-ivory-dim);
+.exp-milestone-dot.is-active {
+  background: var(--ca-coral);
+  border-color: var(--ca-coral);
+  color: var(--ca-ink);
 }
 
-.chronology-card {
-  padding: 26px 28px;
-  background: var(--ed-charcoal);
-  border: 1px solid var(--ed-border);
+.exp-milestone-dot:focus-visible {
+  outline: 2px solid var(--ca-chartreuse);
+  outline-offset: 2px;
+}
+
+/* Horizontal Scrolling Flex Rail */
+.exp-rail {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 4px clamp(16px, 2.5vw, 36px) 10px 0;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ca-coral) rgba(243, 235, 221, 0.24);
+  cursor: grab;
+}
+
+.exp-rail.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.exp-rail:focus-visible {
+  outline: 2px solid var(--ca-chartreuse);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.exp-rail::-webkit-scrollbar {
+  height: 4px;
+}
+
+.exp-rail::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.exp-rail::-webkit-scrollbar-track {
+  background: rgba(243, 235, 221, 0.22);
+  border-radius: 999px;
+}
+
+.exp-rail::-webkit-scrollbar-thumb {
+  background: rgba(231, 123, 104, 0.85);
+  border-radius: 999px;
+}
+
+.exp-rail::-webkit-scrollbar-thumb:hover {
+  background: var(--ca-coral);
+}
+
+/* Experience Timeline Cards — Warm Parchment (#F3EBDD) on Petrol Studio */
+.exp-card {
+  flex: 0 0 clamp(305px, 26vw, 365px);
+  scroll-snap-align: start;
+  padding: 20px 22px 22px;
+  background: var(--ca-parchment);
+  border: 1px solid rgba(243, 235, 221, 0.65);
   border-radius: 16px;
-  transition: border-color 0.25s ease, transform 0.25s var(--ease-editorial);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--ca-shadow-dark);
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.25s var(--ease-editorial),
+    transform 0.25s var(--ease-editorial);
 }
 
-.chronology-card:hover {
-  border-color: var(--ed-border-terracotta);
+.exp-card:hover {
+  border-color: var(--ca-coral);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3), 0 0 18px rgba(231, 123, 104, 0.16);
   transform: translateY(-2px);
 }
 
-.chronology-title {
-  font-size: 1.24rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ed-ivory);
+.exp-card.is-current {
+  border-color: var(--ca-coral);
+}
+
+/* Connected Horizontal Node Marker Inside Top of Each Card */
+.exp-card-spine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 14px;
 }
 
-.chronology-points {
+.exp-node-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ca-smoky);
+  box-shadow: 0 0 0 3px rgba(129, 159, 183, 0.28);
+  flex-shrink: 0;
+}
+
+.exp-card.is-current .exp-node-dot {
+  background: var(--ca-coral);
+  box-shadow: 0 0 0 4px rgba(231, 123, 104, 0.24);
+}
+
+.exp-spine-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(231, 123, 104, 0.55), rgba(18, 63, 67, 0.25));
+}
+
+/* 1. Organisation / Company Name */
+.exp-card-company {
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ca-petrol);
+  margin-bottom: 4px;
+}
+
+/* 2. Role / Designation */
+.exp-card-role {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ca-plum);
+  margin-bottom: 10px;
+}
+
+/* 3. Duration & 4. Role Type / Category */
+.exp-card-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--ca-border-light);
+}
+
+.exp-card-duration {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ca-ink-primary);
+}
+
+.exp-card-type {
+  font-size: 0.71rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(231, 123, 104, 0.16);
+  border: 1px solid rgba(231, 123, 104, 0.45);
+  color: var(--ca-ink-primary);
+}
+
+/* 5. Overview (when provided) */
+.exp-card-overview {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--ca-ink-primary);
+  margin-bottom: 10px;
+}
+
+/* 6. Responsibilities & Bullet Points */
+.exp-card-points {
   list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 7px;
+  flex: 1;
 }
 
-.chronology-points li {
+.exp-card-points li {
   position: relative;
-  padding-left: 18px;
-  font-size: 0.94rem;
-  line-height: 1.6;
-  color: var(--ed-slate);
+  padding-left: 14px;
+  font-size: 0.87rem;
+  line-height: 1.54;
+  color: var(--ca-ink-primary);
 }
 
-.chronology-points li::before {
-  content: '—';
+.exp-card-points li::before {
+  content: '';
   position: absolute;
   left: 0;
-  color: var(--ed-terracotta-bright);
-  font-weight: 500;
+  top: 0.6em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ca-coral);
 }
 
-@media (max-width: 860px) {
-  .chronology-entry {
+/* 7. Technology & Skill Tags */
+.exp-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--ca-border-light);
+}
+
+.exp-card-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 63, 67, 0.08);
+  color: var(--ca-petrol);
+  border: 1px solid rgba(18, 63, 67, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .exp-avatar-stage,
+  .exp-progress-fill,
+  .exp-card {
+    transition: none;
+  }
+
+  .exp-rail {
+    scroll-behavior: auto;
+  }
+}
+
+/* Tablet Layout */
+@media (max-width: 980px) {
+  .exp-split {
+    grid-template-columns: clamp(270px, 38vw, 370px) minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .exp-card {
+    flex: 0 0 clamp(290px, 46vw, 345px);
+  }
+}
+
+@media (max-width: 820px) {
+  .exp-split {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 16px;
+  }
+
+  .exp-avatar-col {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  .exp-avatar-stage {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 92%, transparent 100%);
+  }
+
+  .exp-progress-bar-row {
+    padding: 0 var(--page-gutter);
+  }
+
+  .exp-rail {
+    padding: 6px var(--page-gutter) 16px;
+  }
+
+  .exp-card {
+    flex: 0 0 clamp(295px, 68vw, 355px);
   }
 }
 
+/* Mobile Layout: Edge-to-Edge Avatar Above Edge-to-Edge Swipeable Timeline */
 @media (max-width: 600px) {
-  .chronology-axis-wrap {
-    padding-left: 26px;
+  .exp-inner {
+    gap: 16px;
   }
 
-  .chronology-marker {
-    left: -26px;
+  .exp-avatar-col {
+    max-width: none;
+    width: 100%;
   }
 
-  .chronology-card {
-    padding: 20px;
+  .exp-progress-bar-row {
+    gap: 10px;
+    padding: 0 var(--page-gutter);
+  }
+
+  .exp-rail {
+    gap: 14px;
+    padding: 6px var(--page-gutter) 12px;
+  }
+
+  .exp-card {
+    flex: 0 0 clamp(276px, 82vw, 325px);
+    padding: 18px;
   }
 }

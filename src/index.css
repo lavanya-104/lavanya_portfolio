@@ -3,11 +3,11 @@
 
 :root {
   font-family: var(--font-sans);
-  line-height: 1.55;
+  line-height: 1.6;
   font-weight: 400;
-  color-scheme: dark;
-  background-color: var(--ed-bg);
-  color: var(--ed-ink);
+  color-scheme: light;
+  background-color: var(--pr-ivory);
+  color: var(--pr-plum-ink);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -21,30 +21,30 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
 }
 
 html,
 body {
   margin: 0;
-  background-color: var(--ed-bg);
-  color: var(--ed-ink);
+  background-color: var(--pr-ivory);
+  color: var(--pr-plum-ink);
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--ed-terracotta);
-  color: var(--ed-ivory);
+  background: rgba(200, 203, 232, 0.55);
+  color: var(--pr-deep-teal);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--ed-terracotta-bright);
+  outline: 2px solid var(--pr-deep-teal);
   outline-offset: 3px;
 }
 
 .app-container {
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   min-height: 100vh;
 }
@@ -54,13 +54,13 @@ body {
   top: -100px;
   left: 16px;
   z-index: 300;
-  background: var(--ed-charcoal);
-  color: var(--ed-ivory);
-  border: 1px solid var(--ed-border-strong);
+  background: var(--pr-deep-teal);
+  color: var(--pr-ivory);
   padding: 10px 16px;
   border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
   text-decoration: none;
   transition: top 0.2s ease;
 }

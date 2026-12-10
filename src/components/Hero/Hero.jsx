@@ -1,225 +1,209 @@
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  Code2,
+  Layers,
+  Mail,
+  MapPin,
+  User,
+} from 'lucide-react';
 import { portfolioData } from '../../data/portfolioData';
-import HeroEditorialArt from '../Illustrations/HeroEditorialArt';
+import { useSmoothScroll } from '../../context/useSmoothScroll';
+import HeroAvatar from './HeroAvatar';
 import './Hero.css';
+
+// Six primary navigation nodes arranged along a symmetrical rightward-opening curve beside the avatar
+const HERO_NAV_ITEMS = [
+  { id: 'about', label: 'About', Icon: User, arcX: 132 },
+  { id: 'experience', label: 'Experience', Icon: Briefcase, arcX: 56 },
+  { id: 'projects', label: 'Projects', Icon: Code2, arcX: 16 },
+  { id: 'skills', label: 'Skills', Icon: Layers, arcX: 0 },
+  { id: 'certifications', label: 'Certifications', Icon: Award, arcX: 16 },
+  { id: 'contact', label: 'Contact', Icon: Mail, arcX: 56 },
+];
 
 const Hero = () => {
   const { hero, contact, siteMeta } = portfolioData;
-  const shouldReduceMotion = useReducedMotion();
+  const heroIntro = "I'm someone who believes there's always something new to learn, something meaningful to create, and another possibility worth exploring. This is a little collection of the things I've learned, built and imagined along the way.";
+  const { prefersReducedMotion: shouldReduceMotion } = useSmoothScroll();
+  const heroSectionRef = useRef(null);
+  const hasRevealedRef = useRef(Boolean(shouldReduceMotion));
 
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24 });
-  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 24 });
+  const [navRevealed, setNavRevealed] = useState(() => Boolean(shouldReduceMotion));
+  const [activeSection, setActiveSection] = useState('about');
 
-  const handlePointerMove = (e) => {
-    if (shouldReduceMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    pointerX.set(nx);
-    pointerY.set(ny);
-  };
+  // Sync active indicator cleanly as visitor scrolls through sections
+  useEffect(() => {
+    const trackedIds = HERO_NAV_ITEMS.map((item) => item.id);
+    const updateActive = () => {
+      if (window.scrollY < 160) {
+        setActiveSection('about');
+        return;
+      }
+      const match = trackedIds.find((id) => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.top <= 220 && r.bottom >= 160;
+      });
+      if (match) setActiveSection(match);
+    };
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    return () => window.removeEventListener('scroll', updateActive);
+  }, []);
 
-  const handlePointerLeave = () => {
-    pointerX.set(0);
-    pointerY.set(0);
-  };
+  // Detect Hero viewport entry once via IntersectionObserver to trigger the 1s stagger sequence
+  useEffect(() => {
+    if (shouldReduceMotion || hasRevealedRef.current) return undefined;
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-        delayChildren: 0.05,
+    const targetEl = heroSectionRef.current;
+    if (!targetEl) return undefined;
+
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      const id = window.requestAnimationFrame(() => {
+        hasRevealedRef.current = true;
+        setNavRevealed(true);
+      });
+      return () => window.cancelAnimationFrame(id);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.25 && !hasRevealedRef.current) {
+          hasRevealedRef.current = true;
+          setNavRevealed(true);
+          observer.disconnect();
+        }
       },
-    },
-  };
+      { threshold: [0.25], rootMargin: '0px' }
+    );
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-    },
-  };
+    observer.observe(targetEl);
+    return () => observer.disconnect();
+  }, [shouldReduceMotion]);
+
+  const fadeUp = (delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          'data-hero-reveal': 'true',
+          style: { '--hero-reveal-delay': `${delay}s` },
+        };
 
   return (
-    <section
-      id="home"
-      className="cm-hero"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-    >
-      {/* Sweeping background ink thread connecting text and canvas */}
-      <svg
-        className="cm-ambient-thread"
-        viewBox="0 0 1200 620"
-        fill="none"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <motion.path
-          d="M-40 420 C240 240, 490 540, 790 290 C960 150, 1110 210, 1240 120"
-          stroke="#8993A4"
-          strokeOpacity="0.16"
-          strokeWidth="1.2"
-          strokeDasharray="5 7"
-          initial={shouldReduceMotion ? false : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-        />
-      </svg>
-
-      <div className="cm-hero-inner">
-        {/* Top Margin Metadata Strip */}
-        <motion.div
-          className="cm-kicker-bar"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <span className="cm-issue-tag">{hero.issueTag}</span>
-          <span className="cm-location-note">
-            <span className="cm-coral-dot" aria-hidden="true" />
+    <section ref={heroSectionRef} id="home" className="hero-section">
+      <div className="hero-inner">
+        <div className="hero-meta-strip" {...fadeUp(0.02)}>
+          <span className="ed-label">{hero.identity}</span>
+          <span className="hero-location">
+            <MapPin size={13} aria-hidden="true" />
             <span>{siteMeta.location}</span>
           </span>
-        </motion.div>
+        </div>
 
-        {/* Overlapping Asymmetric Stage */}
-        <div className="cm-stage">
-          <motion.div
-            className="cm-copy-column"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.p className="ed-eyebrow cm-eyebrow" variants={itemVariants}>
-              {hero.eyebrow}
-            </motion.p>
+        <div className="hero-grid">
+          {/* LEFT — Personal Introduction */}
+          <div className="hero-copy">
+            <p className="hero-greeting" {...fadeUp(0.04)}>
+              {hero.greeting}
+            </p>
 
-            <motion.h1 className="cm-trio-headline" variants={itemVariants}>
-              {hero.trio.map((line, index) => (
-                <span
-                  key={line.accent}
-                  className={`cm-trio-line cm-step-${index}`}
-                >
-                  <span className={`cm-accent-word is-${line.style}`}>
-                    <span className="ed-serif-italic">{line.accent}</span>
-                    {line.style === 'terracotta' && (
-                      <svg
-                        className="cm-coral-swoosh"
-                        viewBox="0 0 180 20"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <motion.path
-                          d="M4 13 C58 17, 122 5, 175 11"
-                          stroke="#A64B3C"
-                          strokeWidth="2.2"
-                          strokeLinecap="round"
-                          initial={shouldReduceMotion ? false : { pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.75, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                        />
-                      </svg>
-                    )}
-                  </span>{' '}
-                  <span className="cm-rest-words">{line.rest}</span>
-                </span>
-              ))}
-            </motion.h1>
+            <p className="hero-name" {...fadeUp(0.16)}>
+              {siteMeta.name}
+            </p>
 
-            <motion.p className="cm-subline" variants={itemVariants}>
-              {hero.subline}
-            </motion.p>
+            <h1 className="hero-headline ed-heading" {...fadeUp(0.3)}>
+              <span className="hero-headline-logic">A little bit of logic,</span>{' '}
+              <span className="hero-headline-imagination">a lot of imagination,</span>{' '}
+              <span className="hero-headline-exploring">and a mind that never stops exploring.</span>
+            </h1>
 
-            <motion.div className="cm-actions" variants={itemVariants}>
-              <motion.a
-                href={hero.primaryCta.href}
-                className="cm-btn-primary"
-                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                whileTap={{ scale: 0.98 }}
-              >
+            <p className="hero-intro ed-body" {...fadeUp(0.44)}>
+              {heroIntro}
+            </p>
+
+            <div className="hero-actions" {...fadeUp(0.58)}>
+              <a href={hero.primaryCta.href} className="btn-primary">
                 <span>{hero.primaryCta.label}</span>
-                <ArrowDownRight size={18} aria-hidden="true" />
-              </motion.a>
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
 
-              <motion.a
-                href={hero.secondaryCta.href}
-                className="cm-btn-secondary"
-                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                whileTap={{ scale: 0.98 }}
-              >
+              <a href={hero.secondaryCta.href} className="btn-secondary">
                 <span>{hero.secondaryCta.label}</span>
-              </motion.a>
-            </motion.div>
+              </a>
+            </div>
 
-            <motion.div className="cm-channels" variants={itemVariants}>
+            <div className="hero-socials" {...fadeUp(0.68)}>
               <a
                 href={contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cm-channel-link"
+                className="hero-social-link"
               >
                 <span>GitHub</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <span className="cm-channel-sep" aria-hidden="true">/</span>
+              <span className="hero-social-sep" aria-hidden="true">·</span>
               <a
                 href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cm-channel-link"
+                className="hero-social-link"
               >
                 <span>LinkedIn</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <span className="cm-channel-sep" aria-hidden="true">/</span>
-              <a href={contact.mailto} className="cm-channel-link">
-                <span>{contact.email}</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* Overlapping Interactive Centerpiece */}
-          <div className="cm-canvas-column">
-            <HeroEditorialArt smoothX={smoothX} smoothY={smoothY} />
+            </div>
           </div>
+
+          {/* MIDDLE-RIGHT — Six Primary Navigation Pills on a Natural Semi-Circular Curve */}
+          <nav
+            className={`hero-arc-nav ${navRevealed ? 'is-revealed' : ''}`}
+            aria-label="Primary portfolio sections"
+          >
+            <ul className="hero-arc-list">
+              {HERO_NAV_ITEMS.map((item, idx) => {
+                const Icon = item.Icon;
+                const isActive = activeSection === item.id;
+                return (
+                  <li
+                    key={item.id}
+                    className="hero-arc-slot"
+                    style={{
+                      '--arc-x': `${item.arcX}px`,
+                      '--reveal-delay': `${idx}s`,
+                    }}
+                  >
+                    <a
+                      href={`#${item.id}`}
+                      className={`hero-arc-btn ${isActive ? 'is-active' : ''}`}
+                      aria-current={isActive ? 'location' : undefined}
+                    >
+                      <span className="hero-arc-btn-left">
+                        <Icon size={15} className="hero-arc-icon" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </span>
+                      <ArrowUpRight size={14} className="hero-arc-arrow" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          {/* Protective right-column track prevents overlap with viewport-anchored avatar */}
+          <div className="hero-avatar-spacer" aria-hidden="true" />
         </div>
-
-        {/* Bottom Index Strip */}
-        <motion.div
-          className="cm-bottom-ledger"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="cm-ledger-cells">
-            {hero.editorialNotes.map((note) => (
-              <div key={note.label} className="cm-ledger-cell">
-                <span className="cm-ledger-label">{note.label}</span>
-                <span className="cm-ledger-value">{note.value}</span>
-              </div>
-            ))}
-          </div>
-          <a href="#about" className="cm-scroll-cue">
-            <span>Scroll to explore</span>
-            <motion.span
-              animate={shouldReduceMotion ? undefined : { y: [0, 4, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              aria-hidden="true"
-            >
-              ↓
-            </motion.span>
-          </a>
-        </motion.div>
       </div>
+
+      {/* EXTREME RIGHT — Transparent Animated WebM Avatar */}
+      <HeroAvatar sectionRef={heroSectionRef} />
     </section>
   );
 };
